@@ -1,0 +1,22 @@
+{
+    "pc_name": "AUTO",
+    "log_dir": "logs",
+    "flush_interval_seconds": 10,
+    "report_interval_minutes": 30,
+    "daily_report_hour": 21,
+    "max_log_days": 30,
+    "telegram": {
+        "enabled": true,
+        "bot_token": "8550261334:AAHzZT_1B-roYLve-OyHz9UHu_GoJ1GKWvw",
+        "chat_id": "5823396892"
+    },
+    "discord": {
+        "enabled": false,
+        "webhook_url": "YOUR_DISCORD_WEBHOOK_URL_HERE"
+    },
+    "risk_detection": {
+        "enabled": true,
+        "alert_cooldown_seconds": 300,
+        "sensitivity": "medium"
+    }
+}

@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parental Monitor Log - 14/02/2026</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #0f0f23;
+    color: #e0e0e0;
+    padding: 20px;
+    line-height: 1.6;
+}
+.header {
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-radius: 16px;
+    margin-bottom: 24px;
+    border: 1px solid #2a2a4a;
+}
+.header h1 {
+    color: #00d4ff;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+.header .date {
+    color: #888;
+    font-size: 14px;
+}
+.entry {
+    background: #1a1a2e;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    border-left: 4px solid #333;
+    transition: border-color 0.2s;
+}
+.entry:hover {
+    border-left-color: #00d4ff;
+}
+.entry.risk-low { border-left-color: #ffd700; }
+.entry.risk-medium { border-left-color: #ff8c00; }
+.entry.risk-high { border-left-color: #ff4444; }
+.entry.risk-critical { border-left-color: #ff0000; background: #2a1a1a; }
+.entry-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #999;
+}
+.entry-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.entry-meta .label {
+    color: #666;
+}
+.entry-meta .value {
+    color: #ccc;
+}
+.entry-text {
+    font-family: 'Cascadia Code', 'Fira Code', monospace;
+    font-size: 14px;
+    background: #0d0d1a;
+    padding: 12px 16px;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    word-break: break-all;
+    color: #e8e8e8;
+    max-height: 200px;
+    overflow-y: auto;
+}
+.risk-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 6px;
+}
+.risk-badge.low { background: #3d3500; color: #ffd700; }
+.risk-badge.medium { background: #3d2600; color: #ff8c00; }
+.risk-badge.high { background: #3d0000; color: #ff4444; }
+.risk-badge.critical { background: #5c0000; color: #ff0000; }
+.risks {
+    margin-top: 8px;
+    padding: 10px 14px;
+    background: #1f0a0a;
+    border-radius: 8px;
+    border: 1px solid #3d1a1a;
+}
+.risks .title {
+    color: #ff6b6b;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+</style>
+</head>
+<body>
+<div class="header">
+    <h1>🛡️ Parental Monitor Log</h1>
+    <div class="date">📅 14/02/2026</div>
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">chrome.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">แท็บใหม่ - Google Chrome</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:14:07</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">3 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">หี </div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">chrome.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">แท็บใหม่ - Google Chrome</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:14:38</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">4 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">เย็ด</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">chrome.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">แท็บใหม่ - Google Chrome</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:15:02</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">6 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">ตายตาย</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">chrome.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">แท็บใหม่ - Google Chrome</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:15:35</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">3 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">ควย</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">chrome.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">แท็บใหม่ - Google Chrome</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:15:37</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">4 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">เหอะ</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">chrome.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">แท็บใหม่ - Google Chrome</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:15:47</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">6 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">หน้าหี</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">chrome.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">แท็บใหม่ - Google Chrome</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:16:14</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">2 ครั้ง</span></span>
+    </div>
+    <div class="entry-text"></div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">chrome.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">แท็บใหม่ - Google Chrome</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:16:17</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">6 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">หน้าหี</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">chrome.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">แท็บใหม่ - Google Chrome</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:16:43</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">2 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">หี</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">chrome.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">แท็บใหม่ - Google Chrome</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:17:21</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">5 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">ยาบ้า</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">chrome.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">แท็บใหม่ - Google Chrome</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:19:25</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">9 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">เรียนอยู่</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">chrome.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">แท็บใหม่ - Google Chrome</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:19:27</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">3 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">ที่</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">chrome.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">แท็บใหม่ - Google Chrome</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:20:04</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">1 ครั้ง</span></span>
+    </div>
+    <div class="entry-text"></div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">chrome.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">แท็บใหม่ - Google Chrome</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:20:07</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">20 ครั้ง</span></span>
+    </div>
+    <div class="entry-text"> ์รฉำ๑-ๅถุึใกผาาา</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - risk_detector.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:20:41</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">4 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">เ</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - risk_detector.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:20:47</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">13 ครั้ง</span></span>
+    </div>
+    <div class="entry-text"> เรียนอยู่ที่</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - risk_detector.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:21:09</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">3 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">หี</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - risk_detector.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:21:49</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">22 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">ฉันอยากแก้ไขจุดประสงค์</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - risk_detector.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:21:57</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">3 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">จาก</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - risk_detector.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:22:16</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">1 ครั้ง</span></span>
+    </div>
+    <div class="entry-text"></div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - risk_detector.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:22:20</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">7 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">  เป็น</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - risk_detector.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:22:31</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">7 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">ฉันอยาก</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - risk_detector.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:22:38</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">19 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">ลบ  สนเรแ  การ</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - risk_detector.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:22:47</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">23 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">ออกครับ แต่อยากได้การแจ</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - risk_detector.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:22:57</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">18 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">้งเตือนทุกครั้งที่</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - risk_detector.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:23:10</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">14 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">มีการกด  ฎืะำพ</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - risk_detector.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:23:45</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">8 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">  หรือคล</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - risk_detector.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:23:47</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">28 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">ิกเพื่อส่งข้อความ ()ถ้าทำได้</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - risk_detector.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:23:58</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">9 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">ประเภทที่</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - risk_detector.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:24:07</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">2 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">เก</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - risk_detector.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:24:07</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">5 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">ิดก</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - risk_detector.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:24:18</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">7 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">การ หรื</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - risk_detector.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:24:27</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">25 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">อ  ฆีิทระ  ข้อมูลบางอย่าง</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - risk_detector.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:24:41</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">13 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">
+
+ส่วนข้อความ</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - risk_detector.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:26:14</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">2 ครั้ง</span></span>
+    </div>
+    <div class="entry-text"> </div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - risk_detector.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:26:18</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">7 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">และ </div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - reporter.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:27:17</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">5 ครั้ง</span></span>
+    </div>
+    <div class="entry-text"> ให้ท</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - reporter.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:27:18</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">15 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">ำงานเหมือนเดิม </div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - reporter.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:27:28</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">9 ครั้ง</span></span>
+    </div>
+    <div class="entry-text"> ณืยีะ โ</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - reporter.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:27:48</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">17 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">นพและช่วยปรับเป</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - reporter.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:27:58</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">24 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">และช่วยปรับเปลี่ยน </div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - reporter.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:28:11</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">8 ครั้ง</span></span>
+    </div>
+    <div class="entry-text"> ข้อความ</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - reporter.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:28:18</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">40 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">การแจ้งเตือนให้เหมาะสมกับบริบทใหม่นี้ด้ว</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - reporter.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:28:28</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">8 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">ยนะครับ
+</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - reporter.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:35:02</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">28 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">ตอนนี้พร้อมติดตั้งใช้งานหรือ</div>
+    
+</div>
+
+<div class="entry ">
+    <div class="entry-meta">
+        <span>🖥️ <span class="label">เครื่อง:</span> <span class="value">DESKTOP-CFOBN8A</span></span>
+        <span>📱 <span class="label">แอป:</span> <span class="value">Antigravity.exe</span></span>
+        <span>🪟 <span class="label">หน้าต่าง:</span> <span class="value">HPT - Antigravity - reporter.py</span></span>
+        <span>⏰ <span class="label">เวลา:</span> <span class="value">14/02/2026 03:35:08</span></span>
+        <span>⌨️ <span class="label">จำนวน:</span> <span class="value">4 ครั้ง</span></span>
+    </div>
+    <div class="entry-text">ยัง
+</div>
+    
+</div>

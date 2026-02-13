@@ -1,0 +1,17 @@
+2026-02-14 03:13:55 [INFO] ============================================================
+2026-02-14 03:13:55 [INFO] Parental Monitor starting
+2026-02-14 03:13:55 [INFO] Base directory: C:\Users\GT COMPUTER\Desktop\HPT
+2026-02-14 03:13:55 [INFO] Python: 3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]
+2026-02-14 03:13:55 [INFO] ============================================================
+2026-02-14 03:13:55 [INFO] ParentalMonitor initialized on DESKTOP-CFOBN8A
+2026-02-14 03:13:55 [INFO] \U0001f680 ParentalMonitor starting...
+2026-02-14 03:13:56 [INFO] Next daily report in 17.8 hours
+2026-02-14 03:13:56 [INFO] Main loop started
+2026-02-14 03:14:16 [INFO] \u26a0\ufe0f Risk detected in chrome.exe: ['\u0e04\u0e33\u0e2b\u0e22\u0e32\u0e1a\u0e04\u0e32\u0e22']
+2026-02-14 03:14:46 [INFO] \u26a0\ufe0f Risk detected in chrome.exe: ['\u0e40\u0e19\u0e37\u0e49\u0e2d\u0e2b\u0e32\u0e17\u0e32\u0e07\u0e40\u0e1e\u0e28']
+2026-02-14 03:15:36 [INFO] \u26a0\ufe0f Risk detected in chrome.exe: ['\u0e04\u0e33\u0e2b\u0e22\u0e32\u0e1a\u0e04\u0e32\u0e22']
+2026-02-14 03:17:27 [INFO] \u26a0\ufe0f Risk detected in chrome.exe: ['\u0e2a\u0e32\u0e23\u0e40\u0e2a\u0e1e\u0e15\u0e34\u0e14', '\u0e01\u0e32\u0e23\u0e01\u0e25\u0e31\u0e48\u0e19\u0e41\u0e01\u0e25\u0e49\u0e07']
+2026-02-14 03:20:57 [INFO] \u26a0\ufe0f Risk detected in Antigravity.exe: ['\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e2a\u0e48\u0e27\u0e19\u0e15\u0e31\u0e27']
+2026-02-14 03:21:17 [INFO] \u26a0\ufe0f Risk detected in Antigravity.exe: ['\u0e04\u0e33\u0e2b\u0e22\u0e32\u0e1a\u0e04\u0e32\u0e22']
+2026-02-14 03:37:15 [INFO] Interrupted by user
+2026-02-14 03:37:15 [INFO] \U0001f6d1 ParentalMonitor stopping...
