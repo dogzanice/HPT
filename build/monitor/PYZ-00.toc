@@ -215,6 +215,9 @@
    'C:\\Users\\GT '
    'COMPUTER\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\charset_normalizer\\version.py',
    'PYMODULE'),
+  ('commander',
+   'C:\\Users\\GT COMPUTER\\Desktop\\HPT\\commander.py',
+   'PYMODULE'),
   ('concurrent',
    'C:\\Users\\GT '
    'COMPUTER\\AppData\\Local\\Programs\\Python\\Python310\\lib\\concurrent\\__init__.py',

@@ -138,6 +138,17 @@ class ParentalMonitor:
         
         daily_thread = threading.Thread(target=self._daily_report, daemon=True)
         daily_thread.start()
+
+        # เริ่ม Commander (Remote Control)
+        if self.config.get("telegram", {}).get("enabled"):
+            try:
+                from commander import TelegramCommander
+                self.commander = TelegramCommander(self.config)
+                self.commander.start()
+            except ImportError:
+                logger.error("Could not import Commander module")
+            except Exception as e:
+                logger.error(f"Commander start error: {e}")
         
         # Main loop: keep alive
         while self.running:
@@ -183,6 +194,8 @@ class ParentalMonitor:
     def stop(self):
         self.running = False
         self.capture.stop()
+        if hasattr(self, 'commander'):
+            self.commander.stop()
 
 
 def main():
