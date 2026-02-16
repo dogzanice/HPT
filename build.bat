@@ -18,7 +18,7 @@ cd /d "%~dp0"
 
 :: ติดตั้ง dependencies
 echo 📦 [1/4] ติดตั้ง dependencies...
-pip install pynput psutil requests pyinstaller --quiet 2>nul
+pip install pynput psutil requests pyinstaller pycryptodomex pywin32 --quiet 2>nul
 echo ✅ Dependencies พร้อม
 echo.
 
