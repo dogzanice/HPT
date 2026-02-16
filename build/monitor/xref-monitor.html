@@ -2,7 +2,7 @@
 <html>
   <head>
     <meta charset="UTF-8">
-    <title>modulegraph cross reference for monitor.py, pyi_rth_cryptography_openssl.py, pyi_rth_inspect.py, pyi_rth_multiprocessing.py, pyi_rth_pkgres.py, pyi_rth_pkgutil.py, pyi_rth_pythoncom.py, pyi_rth_pywintypes.py, pyi_rth_setuptools.py</title>
+    <title>modulegraph cross reference for monitor.py, pyi_rth_cryptography_openssl.py, pyi_rth_inspect.py, pyi_rth_multiprocessing.py, pyi_rth_pkgres.py, pyi_rth_pkgutil.py, pyi_rth_pythoncom.py, pyi_rth_pywintypes.py, pyi_rth_setuptools.py, pyi_rth_win32comgenpy.py</title>
     <style>
       .node { padding: 0.5em 0 0.5em; border-top: thin grey dotted; }
       .moduletype { font: smaller italic }
@@ -11,7 +11,7 @@
     </style>
   </head>
   <body>
-    <h1>modulegraph cross reference for monitor.py, pyi_rth_cryptography_openssl.py, pyi_rth_inspect.py, pyi_rth_multiprocessing.py, pyi_rth_pkgres.py, pyi_rth_pkgutil.py, pyi_rth_pythoncom.py, pyi_rth_pywintypes.py, pyi_rth_setuptools.py</h1>
+    <h1>modulegraph cross reference for monitor.py, pyi_rth_cryptography_openssl.py, pyi_rth_inspect.py, pyi_rth_multiprocessing.py, pyi_rth_pkgres.py, pyi_rth_pkgutil.py, pyi_rth_pythoncom.py, pyi_rth_pywintypes.py, pyi_rth_setuptools.py, pyi_rth_win32comgenpy.py</h1>
 
 <div class="node">
   <a name="monitor.py"></a>
@@ -172,6 +172,7 @@ imports:
  &#8226;   <a href="#pyi_rth_pythoncom.py">pyi_rth_pythoncom.py</a>
  &#8226;   <a href="#pyi_rth_pywintypes.py">pyi_rth_pywintypes.py</a>
  &#8226;   <a href="#pyi_rth_setuptools.py">pyi_rth_setuptools.py</a>
+ &#8226;   <a href="#pyi_rth_win32comgenpy.py">pyi_rth_win32comgenpy.py</a>
  &#8226;   <a href="#pynput._util">pynput._util</a>
  &#8226;   <a href="#pynput._util.win32">pynput._util.win32</a>
  &#8226;   <a href="#pynput.keyboard">pynput.keyboard</a>
@@ -223,7 +224,6 @@ imports:
     <a href="#inspect">inspect</a>
  &#8226;   <a href="#os">os</a>
  &#8226;   <a href="#sys">sys</a>
- &#8226;   <a href="#zipfile">zipfile</a>
 
   </div>
   <div class="import">
@@ -240,9 +240,14 @@ imported by:
 <span class="moduletype">Script</span>  <div class="import">
 imports:
     <a href="#multiprocessing">multiprocessing</a>
+ &#8226;   <a href="#multiprocessing.popen_forkserver">multiprocessing.popen_forkserver</a>
+ &#8226;   <a href="#multiprocessing.popen_spawn_posix">multiprocessing.popen_spawn_posix</a>
+ &#8226;   <a href="#multiprocessing.popen_spawn_win32">multiprocessing.popen_spawn_win32</a>
  &#8226;   <a href="#multiprocessing.spawn">multiprocessing.spawn</a>
+ &#8226;   <a href="#os">os</a>
  &#8226;   <a href="#subprocess">subprocess</a>
  &#8226;   <a href="#sys">sys</a>
+ &#8226;   <a href="#threading">threading</a>
 
   </div>
   <div class="import">
@@ -263,7 +268,6 @@ imports:
  &#8226;   <a href="#pkg_resources">pkg_resources</a>
  &#8226;   <a href="#pyimod02_importers">pyimod02_importers</a>
  &#8226;   <a href="#sys">sys</a>
- &#8226;   <a href="#warnings">warnings</a>
 
   </div>
   <div class="import">
@@ -279,8 +283,11 @@ imported by:
   <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/Lib/site-packages/PyInstaller/hooks/rthooks/pyi_rth_pkgutil.py" type="text/plain"><tt>pyi_rth_pkgutil.py</tt></a>
 <span class="moduletype">Script</span>  <div class="import">
 imports:
-    <a href="#pkgutil">pkgutil</a>
+    <a href="#_pyi_rth_utils">_pyi_rth_utils</a>
+ &#8226;   <a href="#pathlib">pathlib</a>
+ &#8226;   <a href="#pkgutil">pkgutil</a>
  &#8226;   <a href="#pyimod02_importers">pyimod02_importers</a>
+ &#8226;   <a href="#sys">sys</a>
 
   </div>
   <div class="import">
@@ -333,6 +340,26 @@ imports:
     <a href="#_distutils_hack">_distutils_hack</a>
  &#8226;   <a href="#os">os</a>
  &#8226;   <a href="#setuptools">setuptools</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#monitor.py">monitor.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="pyi_rth_win32comgenpy.py"></a>
+  <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/Lib/site-packages/PyInstaller/hooks/rthooks/pyi_rth_win32comgenpy.py" type="text/plain"><tt>pyi_rth_win32comgenpy.py</tt></a>
+<span class="moduletype">Script</span>  <div class="import">
+imports:
+    <a href="#_pyi_rth_utils.tempfile">_pyi_rth_utils.tempfile</a>
+ &#8226;   <a href="#atexit">atexit</a>
+ &#8226;   <a href="#os">os</a>
+ &#8226;   <a href="#shutil">shutil</a>
+ &#8226;   <a href="#win32com">win32com</a>
 
   </div>
   <div class="import">
@@ -736,12 +763,11 @@ imports:
  &#8226;   <a href="#Cryptodome.Cipher._mode_eax">Cryptodome.Cipher._mode_eax</a>
  &#8226;   <a href="#Cryptodome.Cipher._mode_ecb">Cryptodome.Cipher._mode_ecb</a>
  &#8226;   <a href="#Cryptodome.Cipher._mode_gcm">Cryptodome.Cipher._mode_gcm</a>
- &#8226;   <a href="#Cryptodome.Cipher._mode_kw">Cryptodome.Cipher._mode_kw</a>
- &#8226;   <a href="#Cryptodome.Cipher._mode_kwp">Cryptodome.Cipher._mode_kwp</a>
  &#8226;   <a href="#Cryptodome.Cipher._mode_ocb">Cryptodome.Cipher._mode_ocb</a>
  &#8226;   <a href="#Cryptodome.Cipher._mode_ofb">Cryptodome.Cipher._mode_ofb</a>
  &#8226;   <a href="#Cryptodome.Cipher._mode_openpgp">Cryptodome.Cipher._mode_openpgp</a>
  &#8226;   <a href="#Cryptodome.Cipher._mode_siv">Cryptodome.Cipher._mode_siv</a>
+ &#8226;   <a href="#os">os</a>
 
   </div>
   <div class="import">
@@ -755,8 +781,6 @@ imported by:
  &#8226;   <a href="#Cryptodome.Cipher._mode_eax">Cryptodome.Cipher._mode_eax</a>
  &#8226;   <a href="#Cryptodome.Cipher._mode_ecb">Cryptodome.Cipher._mode_ecb</a>
  &#8226;   <a href="#Cryptodome.Cipher._mode_gcm">Cryptodome.Cipher._mode_gcm</a>
- &#8226;   <a href="#Cryptodome.Cipher._mode_kw">Cryptodome.Cipher._mode_kw</a>
- &#8226;   <a href="#Cryptodome.Cipher._mode_kwp">Cryptodome.Cipher._mode_kwp</a>
  &#8226;   <a href="#Cryptodome.Cipher._mode_ocb">Cryptodome.Cipher._mode_ocb</a>
  &#8226;   <a href="#Cryptodome.Cipher._mode_ofb">Cryptodome.Cipher._mode_ofb</a>
  &#8226;   <a href="#Cryptodome.Cipher._mode_openpgp">Cryptodome.Cipher._mode_openpgp</a>
@@ -952,48 +976,6 @@ imports:
  &#8226;   <a href="#Cryptodome.Util.py3compat">Cryptodome.Util.py3compat</a>
  &#8226;   <a href="#binascii">binascii</a>
  &#8226;   <a href="#collections">collections</a>
-
-  </div>
-  <div class="import">
-imported by:
-    <a href="#Cryptodome.Cipher">Cryptodome.Cipher</a>
-
-  </div>
-
-</div>
-
-<div class="node">
-  <a name="Cryptodome.Cipher._mode_kw"></a>
-  <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/lib/site-packages/Cryptodome/Cipher/_mode_kw.py" type="text/plain"><tt>Cryptodome.Cipher._mode_kw</tt></a>
-<span class="moduletype">SourceModule</span>  <div class="import">
-imports:
-    <a href="#Cryptodome.Cipher">Cryptodome.Cipher</a>
- &#8226;   <a href="#Cryptodome.Util.strxor">Cryptodome.Util.strxor</a>
- &#8226;   <a href="#collections">collections</a>
- &#8226;   <a href="#struct">struct</a>
- &#8226;   <a href="#types">types</a>
- &#8226;   <a href="#typing">typing</a>
-
-  </div>
-  <div class="import">
-imported by:
-    <a href="#Cryptodome.Cipher">Cryptodome.Cipher</a>
- &#8226;   <a href="#Cryptodome.Cipher._mode_kwp">Cryptodome.Cipher._mode_kwp</a>
-
-  </div>
-
-</div>
-
-<div class="node">
-  <a name="Cryptodome.Cipher._mode_kwp"></a>
-  <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/lib/site-packages/Cryptodome/Cipher/_mode_kwp.py" type="text/plain"><tt>Cryptodome.Cipher._mode_kwp</tt></a>
-<span class="moduletype">SourceModule</span>  <div class="import">
-imports:
-    <a href="#Cryptodome.Cipher">Cryptodome.Cipher</a>
- &#8226;   <a href="#Cryptodome.Cipher._mode_kw">Cryptodome.Cipher._mode_kw</a>
- &#8226;   <a href="#struct">struct</a>
- &#8226;   <a href="#types">types</a>
- &#8226;   <a href="#typing">typing</a>
 
   </div>
   <div class="import">
@@ -1706,7 +1688,6 @@ imports:
 imported by:
     <a href="#Cryptodome.Cipher._mode_ccm">Cryptodome.Cipher._mode_ccm</a>
  &#8226;   <a href="#Cryptodome.Cipher._mode_eax">Cryptodome.Cipher._mode_eax</a>
- &#8226;   <a href="#Cryptodome.Cipher._mode_kw">Cryptodome.Cipher._mode_kw</a>
  &#8226;   <a href="#Cryptodome.Cipher._mode_ocb">Cryptodome.Cipher._mode_ocb</a>
  &#8226;   <a href="#Cryptodome.Hash.CMAC">Cryptodome.Hash.CMAC</a>
  &#8226;   <a href="#Cryptodome.Hash.HMAC">Cryptodome.Hash.HMAC</a>
@@ -1784,7 +1765,6 @@ imported by:
  &#8226;   <a href="#charset_normalizer.cd">charset_normalizer.cd</a>
  &#8226;   <a href="#charset_normalizer.constant">charset_normalizer.constant</a>
  &#8226;   <a href="#charset_normalizer.legacy">charset_normalizer.legacy</a>
- &#8226;   <a href="#charset_normalizer.md">charset_normalizer.md</a>
  &#8226;   <a href="#charset_normalizer.models">charset_normalizer.models</a>
  &#8226;   <a href="#charset_normalizer.utils">charset_normalizer.utils</a>
  &#8226;   <a href="#charset_normalizer.version">charset_normalizer.version</a>
@@ -1849,6 +1829,8 @@ imported by:
  &#8226;   <a href="#packaging.tags">packaging.tags</a>
  &#8226;   <a href="#packaging.utils">packaging.utils</a>
  &#8226;   <a href="#packaging.version">packaging.version</a>
+ &#8226;   <a href="#psutil">psutil</a>
+ &#8226;   <a href="#psutil._common">psutil._common</a>
  &#8226;   <a href="#setuptools._vendor.tomli._parser">setuptools._vendor.tomli._parser</a>
  &#8226;   <a href="#setuptools._vendor.tomli._re">setuptools._vendor.tomli._re</a>
  &#8226;   <a href="#six">six</a>
@@ -1886,11 +1868,6 @@ imported by:
  &#8226;   <a href="#urllib3.util.url">urllib3.util.url</a>
  &#8226;   <a href="#urllib3.util.util">urllib3.util.util</a>
  &#8226;   <a href="#urllib3.util.wait">urllib3.util.wait</a>
- &#8226;   <a href="#win32com">win32com</a>
- &#8226;   <a href="#win32com.client">win32com.client</a>
- &#8226;   <a href="#win32com.client.CLSIDToClass">win32com.client.CLSIDToClass</a>
- &#8226;   <a href="#win32com.client.gencache">win32com.client.gencache</a>
- &#8226;   <a href="#win32com.server.dispatcher">win32com.server.dispatcher</a>
 
   </div>
 
@@ -2607,6 +2584,67 @@ imports:
   <div class="import">
 imported by:
     <a href="#decimal">decimal</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="_pyi_rth_utils"></a>
+  <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/lib/site-packages/PyInstaller/fake-modules/_pyi_rth_utils/__init__.py" type="text/plain"><tt>_pyi_rth_utils</tt></a>
+<span class="moduletype">Package</span>  <div class="import">
+imports:
+    <a href="#_pyi_rth_utils">_pyi_rth_utils</a>
+ &#8226;   <a href="#_pyi_rth_utils._win32">_pyi_rth_utils._win32</a>
+ &#8226;   <a href="#sys">sys</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#_pyi_rth_utils">_pyi_rth_utils</a>
+ &#8226;   <a href="#_pyi_rth_utils._win32">_pyi_rth_utils._win32</a>
+ &#8226;   <a href="#_pyi_rth_utils.tempfile">_pyi_rth_utils.tempfile</a>
+ &#8226;   <a href="#pyi_rth_pkgutil.py">pyi_rth_pkgutil.py</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="_pyi_rth_utils._win32"></a>
+  <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/lib/site-packages/PyInstaller/fake-modules/_pyi_rth_utils/_win32.py" type="text/plain"><tt>_pyi_rth_utils._win32</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#_pyi_rth_utils">_pyi_rth_utils</a>
+ &#8226;   <a href="#ctypes">ctypes</a>
+ &#8226;   <a href="#ctypes.wintypes">ctypes.wintypes</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#_pyi_rth_utils">_pyi_rth_utils</a>
+ &#8226;   <a href="#_pyi_rth_utils.tempfile">_pyi_rth_utils.tempfile</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="_pyi_rth_utils.tempfile"></a>
+  <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/lib/site-packages/PyInstaller/fake-modules/_pyi_rth_utils/tempfile.py" type="text/plain"><tt>_pyi_rth_utils.tempfile</tt></a>
+<span class="moduletype">SourceModule</span>  <div class="import">
+imports:
+    <a href="#_pyi_rth_utils">_pyi_rth_utils</a>
+ &#8226;   <a href="#_pyi_rth_utils._win32">_pyi_rth_utils._win32</a>
+ &#8226;   <a href="#errno">errno</a>
+ &#8226;   <a href="#os">os</a>
+ &#8226;   <a href="#sys">sys</a>
+ &#8226;   <a href="#tempfile">tempfile</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#pyi_rth_win32comgenpy.py">pyi_rth_win32comgenpy.py</a>
 
   </div>
 
@@ -4008,6 +4046,7 @@ imported by:
     <a href="#certifi.core">certifi.core</a>
  &#8226;   <a href="#logging">logging</a>
  &#8226;   <a href="#multiprocessing.util">multiprocessing.util</a>
+ &#8226;   <a href="#pyi_rth_win32comgenpy.py">pyi_rth_win32comgenpy.py</a>
  &#8226;   <a href="#rlcompleter">rlcompleter</a>
  &#8226;   <a href="#site">site</a>
  &#8226;   <a href="#weakref">weakref</a>
@@ -4219,7 +4258,6 @@ imported by:
  &#8226;   <a href="#typing_extensions">typing_extensions</a>
  &#8226;   <a href="#unittest.mock">unittest.mock</a>
  &#8226;   <a href="#warnings">warnings</a>
- &#8226;   <a href="#win32com.client.build">win32com.client.build</a>
 
   </div>
 
@@ -4575,8 +4613,8 @@ imports:
  &#8226;   <a href="#cffi._shimmed_dist_utils">cffi._shimmed_dist_utils</a>
  &#8226;   <a href="#cffi.error">cffi.error</a>
  &#8226;   <a href="#io">io</a>
+ &#8226;   <a href="#ntpath">ntpath</a>
  &#8226;   <a href="#os">os</a>
- &#8226;   <a href="#os.path">os.path</a>
  &#8226;   <a href="#sys">sys</a>
 
   </div>
@@ -4792,6 +4830,8 @@ imported by:
 <span class="moduletype">MissingModule</span>  <div class="import">
 imported by:
     <a href="#requests">requests</a>
+ &#8226;   <a href="#requests.compat">requests.compat</a>
+ &#8226;   <a href="#requests.packages">requests.packages</a>
 
   </div>
 
@@ -4824,6 +4864,8 @@ imported by:
  &#8226;   <a href="#charset_normalizer.utils">charset_normalizer.utils</a>
  &#8226;   <a href="#charset_normalizer.version">charset_normalizer.version</a>
  &#8226;   <a href="#requests">requests</a>
+ &#8226;   <a href="#requests.compat">requests.compat</a>
+ &#8226;   <a href="#requests.packages">requests.packages</a>
 
   </div>
 
@@ -4899,7 +4941,6 @@ imported by:
     <a href="#charset_normalizer.api">charset_normalizer.api</a>
  &#8226;   <a href="#charset_normalizer.cd">charset_normalizer.cd</a>
  &#8226;   <a href="#charset_normalizer.legacy">charset_normalizer.legacy</a>
- &#8226;   <a href="#charset_normalizer.md">charset_normalizer.md</a>
  &#8226;   <a href="#charset_normalizer.models">charset_normalizer.models</a>
  &#8226;   <a href="#charset_normalizer.utils">charset_normalizer.utils</a>
 
@@ -4933,12 +4974,7 @@ imported by:
   <a name="charset_normalizer.md"></a>
   <tt>charset_normalizer.md</tt> <span class="moduletype"><tt>C:\Users\GT COMPUTER\AppData\Local\Programs\Python\Python310\lib\site-packages\charset_normalizer\md.cp310-win_amd64.pyd</tt></span>  <div class="import">
 imports:
-    <a href="#__future__">__future__</a>
- &#8226;   <a href="#charset_normalizer">charset_normalizer</a>
- &#8226;   <a href="#charset_normalizer.constant">charset_normalizer.constant</a>
- &#8226;   <a href="#charset_normalizer.utils">charset_normalizer.utils</a>
- &#8226;   <a href="#functools">functools</a>
- &#8226;   <a href="#logging">logging</a>
+    <a href="#charset_normalizer">charset_normalizer</a>
 
   </div>
   <div class="import">
@@ -5016,7 +5052,6 @@ imported by:
     <a href="#charset_normalizer">charset_normalizer</a>
  &#8226;   <a href="#charset_normalizer.api">charset_normalizer.api</a>
  &#8226;   <a href="#charset_normalizer.cd">charset_normalizer.cd</a>
- &#8226;   <a href="#charset_normalizer.md">charset_normalizer.md</a>
  &#8226;   <a href="#charset_normalizer.models">charset_normalizer.models</a>
 
   </div>
@@ -5223,6 +5258,7 @@ imported by:
  &#8226;   <a href="#requests.utils">requests.utils</a>
  &#8226;   <a href="#tokenize">tokenize</a>
  &#8226;   <a href="#urllib3.filepost">urllib3.filepost</a>
+ &#8226;   <a href="#win32com.client.makepy">win32com.client.makepy</a>
  &#8226;   <a href="#xml.sax.saxutils">xml.sax.saxutils</a>
 
   </div>
@@ -5269,7 +5305,6 @@ imports:
   <div class="import">
 imported by:
     <a href="#Cryptodome.Cipher._mode_gcm">Cryptodome.Cipher._mode_gcm</a>
- &#8226;   <a href="#Cryptodome.Cipher._mode_kw">Cryptodome.Cipher._mode_kw</a>
  &#8226;   <a href="#_pydecimal">_pydecimal</a>
  &#8226;   <a href="#ast">ast</a>
  &#8226;   <a href="#asyncio.base_events">asyncio.base_events</a>
@@ -5322,7 +5357,8 @@ imported by:
  &#8226;   <a href="#pprint">pprint</a>
  &#8226;   <a href="#psutil">psutil</a>
  &#8226;   <a href="#psutil._common">psutil._common</a>
- &#8226;   <a href="#psutil._ntuples">psutil._ntuples</a>
+ &#8226;   <a href="#psutil._compat">psutil._compat</a>
+ &#8226;   <a href="#psutil._pswindows">psutil._pswindows</a>
  &#8226;   <a href="#pydoc">pydoc</a>
  &#8226;   <a href="#queue">queue</a>
  &#8226;   <a href="#reporter">reporter</a>
@@ -5698,6 +5734,8 @@ imported by:
  &#8226;   <a href="#pkg_resources._vendor.pyparsing.testing">pkg_resources._vendor.pyparsing.testing</a>
  &#8226;   <a href="#pkg_resources._vendor.zipp">pkg_resources._vendor.zipp</a>
  &#8226;   <a href="#psutil">psutil</a>
+ &#8226;   <a href="#psutil._common">psutil._common</a>
+ &#8226;   <a href="#psutil._compat">psutil._compat</a>
  &#8226;   <a href="#psutil._pswindows">psutil._pswindows</a>
  &#8226;   <a href="#pynput._util">pynput._util</a>
  &#8226;   <a href="#pynput._util.darwin">pynput._util.darwin</a>
@@ -5736,7 +5774,6 @@ imported by:
  &#8226;   <a href="#urllib.request">urllib.request</a>
  &#8226;   <a href="#urllib3.contrib.emscripten.response">urllib3.contrib.emscripten.response</a>
  &#8226;   <a href="#urllib3.response">urllib3.response</a>
- &#8226;   <a href="#win32com.client.gencache">win32com.client.gencache</a>
  &#8226;   <a href="#zipfile">zipfile</a>
 
   </div>
@@ -7200,6 +7237,7 @@ imports:
   <div class="import">
 imported by:
     <a href="#Cryptodome.Util._raw_api">Cryptodome.Util._raw_api</a>
+ &#8226;   <a href="#_pyi_rth_utils._win32">_pyi_rth_utils._win32</a>
  &#8226;   <a href="#ctypes._aix">ctypes._aix</a>
  &#8226;   <a href="#ctypes._endian">ctypes._endian</a>
  &#8226;   <a href="#ctypes.macholib">ctypes.macholib</a>
@@ -7370,7 +7408,8 @@ imports:
   </div>
   <div class="import">
 imported by:
-    <a href="#keylogger">keylogger</a>
+    <a href="#_pyi_rth_utils._win32">_pyi_rth_utils._win32</a>
+ &#8226;   <a href="#keylogger">keylogger</a>
  &#8226;   <a href="#pynput._util.win32">pynput._util.win32</a>
  &#8226;   <a href="#pynput.keyboard._win32">pynput.keyboard._win32</a>
  &#8226;   <a href="#pynput.mouse._win32">pynput.mouse._win32</a>
@@ -8223,8 +8262,8 @@ imports:
  &#8226;   <a href="#distutils.errors">distutils.errors</a>
  &#8226;   <a href="#distutils.log">distutils.log</a>
  &#8226;   <a href="#errno">errno</a>
+ &#8226;   <a href="#ntpath">ntpath</a>
  &#8226;   <a href="#os">os</a>
- &#8226;   <a href="#os.path">os.path</a>
  &#8226;   <a href="#stat">stat</a>
 
   </div>
@@ -8620,7 +8659,8 @@ imported by:
   <a target="code" href="" type="text/plain"><tt>dummy_threading</tt></a>
 <span class="moduletype">MissingModule</span>  <div class="import">
 imported by:
-    <a href="#requests.cookies">requests.cookies</a>
+    <a href="#psutil._compat">psutil._compat</a>
+ &#8226;   <a href="#requests.cookies">requests.cookies</a>
 
   </div>
 
@@ -11681,7 +11721,8 @@ imported by:
   <a name="errno"></a>
   <tt>errno</tt> <span class="moduletype"><i>(builtin module)</i></span>  <div class="import">
 imported by:
-    <a href="#asyncio.selector_events">asyncio.selector_events</a>
+    <a href="#_pyi_rth_utils.tempfile">_pyi_rth_utils.tempfile</a>
+ &#8226;   <a href="#asyncio.selector_events">asyncio.selector_events</a>
  &#8226;   <a href="#asyncio.unix_events">asyncio.unix_events</a>
  &#8226;   <a href="#asyncio.windows_events">asyncio.windows_events</a>
  &#8226;   <a href="#distutils.dir_util">distutils.dir_util</a>
@@ -11695,6 +11736,9 @@ imported by:
  &#8226;   <a href="#multiprocessing.shared_memory">multiprocessing.shared_memory</a>
  &#8226;   <a href="#pathlib">pathlib</a>
  &#8226;   <a href="#pkg_resources">pkg_resources</a>
+ &#8226;   <a href="#psutil._common">psutil._common</a>
+ &#8226;   <a href="#psutil._compat">psutil._compat</a>
+ &#8226;   <a href="#psutil._pswindows">psutil._pswindows</a>
  &#8226;   <a href="#pynput.keyboard._uinput">pynput.keyboard._uinput</a>
  &#8226;   <a href="#setuptools._distutils.dir_util">setuptools._distutils.dir_util</a>
  &#8226;   <a href="#setuptools._distutils.file_util">setuptools._distutils.file_util</a>
@@ -11727,7 +11771,8 @@ imported by:
   <a target="code" href="" type="text/plain"><tt>fcntl</tt></a>
 <span class="moduletype">MissingModule</span>  <div class="import">
 imported by:
-    <a href="#subprocess">subprocess</a>
+    <a href="#psutil._compat">psutil._compat</a>
+ &#8226;   <a href="#subprocess">subprocess</a>
 
   </div>
 
@@ -11831,7 +11876,6 @@ imported by:
  &#8226;   <a href="#asyncio.tasks">asyncio.tasks</a>
  &#8226;   <a href="#asyncio.threads">asyncio.threads</a>
  &#8226;   <a href="#charset_normalizer.cd">charset_normalizer.cd</a>
- &#8226;   <a href="#charset_normalizer.md">charset_normalizer.md</a>
  &#8226;   <a href="#charset_normalizer.utils">charset_normalizer.utils</a>
  &#8226;   <a href="#concurrent.futures.process">concurrent.futures.process</a>
  &#8226;   <a href="#configparser">configparser</a>
@@ -11882,6 +11926,7 @@ imported by:
  &#8226;   <a href="#platform">platform</a>
  &#8226;   <a href="#psutil">psutil</a>
  &#8226;   <a href="#psutil._common">psutil._common</a>
+ &#8226;   <a href="#psutil._compat">psutil._compat</a>
  &#8226;   <a href="#psutil._pswindows">psutil._pswindows</a>
  &#8226;   <a href="#pynput._util">pynput._util</a>
  &#8226;   <a href="#pynput._util.xorg">pynput._util.xorg</a>
@@ -12593,7 +12638,6 @@ imported by:
  &#8226;   <a href="#pkg_resources._vendor.importlib_resources._common">pkg_resources._vendor.importlib_resources._common</a>
  &#8226;   <a href="#pkgutil">pkgutil</a>
  &#8226;   <a href="#pynput._util">pynput._util</a>
- &#8226;   <a href="#requests.compat">requests.compat</a>
  &#8226;   <a href="#setuptools._distutils">setuptools._distutils</a>
  &#8226;   <a href="#setuptools._distutils._macos_compat">setuptools._distutils._macos_compat</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata">setuptools._vendor.importlib_metadata</a>
@@ -13111,7 +13155,6 @@ imported by:
  &#8226;   <a href="#pycparser.ply.yacc">pycparser.ply.yacc</a>
  &#8226;   <a href="#pydoc">pydoc</a>
  &#8226;   <a href="#pyi_rth_inspect.py">pyi_rth_inspect.py</a>
- &#8226;   <a href="#pynput._util">pynput._util</a>
  &#8226;   <a href="#rlcompleter">rlcompleter</a>
  &#8226;   <a href="#setuptools">setuptools</a>
  &#8226;   <a href="#setuptools._vendor.jaraco.functools">setuptools._vendor.jaraco.functools</a>
@@ -13250,7 +13293,6 @@ imports:
 imported by:
     <a href="#cryptography.x509.extensions">cryptography.x509.extensions</a>
  &#8226;   <a href="#cryptography.x509.general_name">cryptography.x509.general_name</a>
- &#8226;   <a href="#psutil._common">psutil._common</a>
  &#8226;   <a href="#urllib3.util.ssl_match_hostname">urllib3.util.ssl_match_hostname</a>
 
   </div>
@@ -13341,10 +13383,6 @@ imported by:
  &#8226;   <a href="#traceback">traceback</a>
  &#8226;   <a href="#urllib3.util.retry">urllib3.util.retry</a>
  &#8226;   <a href="#weakref">weakref</a>
- &#8226;   <a href="#win32com.client">win32com.client</a>
- &#8226;   <a href="#win32com.client.build">win32com.client.build</a>
- &#8226;   <a href="#win32com.client.dynamic">win32com.client.dynamic</a>
- &#8226;   <a href="#win32com.client.genpy">win32com.client.genpy</a>
  &#8226;   <a href="#zipfile">zipfile</a>
 
   </div>
@@ -14264,7 +14302,6 @@ imported by:
  &#8226;   <a href="#asyncio.log">asyncio.log</a>
  &#8226;   <a href="#charset_normalizer">charset_normalizer</a>
  &#8226;   <a href="#charset_normalizer.api">charset_normalizer.api</a>
- &#8226;   <a href="#charset_normalizer.md">charset_normalizer.md</a>
  &#8226;   <a href="#charset_normalizer.utils">charset_normalizer.utils</a>
  &#8226;   <a href="#concurrent.futures._base">concurrent.futures._base</a>
  &#8226;   <a href="#hashlib">hashlib</a>
@@ -14891,6 +14928,7 @@ imports:
   <div class="import">
 imported by:
     <a href="#multiprocessing.context">multiprocessing.context</a>
+ &#8226;   <a href="#pyi_rth_multiprocessing.py">pyi_rth_multiprocessing.py</a>
 
   </div>
 
@@ -14914,6 +14952,7 @@ imports:
   <div class="import">
 imported by:
     <a href="#multiprocessing.context">multiprocessing.context</a>
+ &#8226;   <a href="#pyi_rth_multiprocessing.py">pyi_rth_multiprocessing.py</a>
 
   </div>
 
@@ -14938,6 +14977,7 @@ imports:
   <div class="import">
 imported by:
     <a href="#multiprocessing.context">multiprocessing.context</a>
+ &#8226;   <a href="#pyi_rth_multiprocessing.py">pyi_rth_multiprocessing.py</a>
 
   </div>
 
@@ -15318,10 +15358,40 @@ imports:
   <div class="import">
 imported by:
     <a href="#monitor.py">monitor.py</a>
+ &#8226;   <a href="#ntpath">ntpath</a>
  &#8226;   <a href="#os">os</a>
- &#8226;   <a href="#os.path">os.path</a>
  &#8226;   <a href="#pathlib">pathlib</a>
  &#8226;   <a href="#pkg_resources">pkg_resources</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="ntpath"></a>
+  <a target="code" href="" type="text/plain"><tt>ntpath</tt></a>
+<span class="moduletype">AliasNode</span>  <div class="import">
+imports:
+    <a href="#ntpath">ntpath</a>
+ &#8226;   <a href="#os">os</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#cffi.ffiplatform">cffi.ffiplatform</a>
+ &#8226;   <a href="#distutils.file_util">distutils.file_util</a>
+ &#8226;   <a href="#os">os</a>
+ &#8226;   <a href="#pkg_resources">pkg_resources</a>
+ &#8226;   <a href="#pkgutil">pkgutil</a>
+ &#8226;   <a href="#py_compile">py_compile</a>
+ &#8226;   <a href="#pycparser.ply.yacc">pycparser.ply.yacc</a>
+ &#8226;   <a href="#requests.adapters">requests.adapters</a>
+ &#8226;   <a href="#setuptools._distutils.file_util">setuptools._distutils.file_util</a>
+ &#8226;   <a href="#setuptools.msvc">setuptools.msvc</a>
+ &#8226;   <a href="#sysconfig">sysconfig</a>
+ &#8226;   <a href="#tracemalloc">tracemalloc</a>
+ &#8226;   <a href="#unittest">unittest</a>
+ &#8226;   <a href="#unittest.util">unittest.util</a>
 
   </div>
 
@@ -15487,7 +15557,7 @@ imports:
  &#8226;   <a href="#io">io</a>
  &#8226;   <a href="#nt">nt</a>
  &#8226;   <a href="#ntpath">ntpath</a>
- &#8226;   <a href="#os.path">os.path</a>
+ &#8226;   <a href="#ntpath">ntpath</a>
  &#8226;   <a href="#posix">posix</a>
  &#8226;   <a href="#posixpath">posixpath</a>
  &#8226;   <a href="#stat">stat</a>
@@ -15498,12 +15568,14 @@ imports:
   </div>
   <div class="import">
 imported by:
-    <a href="#Cryptodome.Random">Cryptodome.Random</a>
+    <a href="#Cryptodome.Cipher">Cryptodome.Cipher</a>
+ &#8226;   <a href="#Cryptodome.Random">Cryptodome.Random</a>
  &#8226;   <a href="#Cryptodome.Util._file_system">Cryptodome.Util._file_system</a>
  &#8226;   <a href="#Cryptodome.Util._raw_api">Cryptodome.Util._raw_api</a>
  &#8226;   <a href="#_bootsubprocess">_bootsubprocess</a>
  &#8226;   <a href="#_distutils_hack">_distutils_hack</a>
  &#8226;   <a href="#_osx_support">_osx_support</a>
+ &#8226;   <a href="#_pyi_rth_utils.tempfile">_pyi_rth_utils.tempfile</a>
  &#8226;   <a href="#_sitebuiltins">_sitebuiltins</a>
  &#8226;   <a href="#argparse">argparse</a>
  &#8226;   <a href="#asyncio.base_events">asyncio.base_events</a>
@@ -15602,8 +15674,8 @@ imported by:
  &#8226;   <a href="#multiprocessing.util">multiprocessing.util</a>
  &#8226;   <a href="#netrc">netrc</a>
  &#8226;   <a href="#ntpath">ntpath</a>
+ &#8226;   <a href="#ntpath">ntpath</a>
  &#8226;   <a href="#optparse">optparse</a>
- &#8226;   <a href="#os.path">os.path</a>
  &#8226;   <a href="#packaging._elffile">packaging._elffile</a>
  &#8226;   <a href="#packaging._manylinux">packaging._manylinux</a>
  &#8226;   <a href="#packaging.markers">packaging.markers</a>
@@ -15624,16 +15696,19 @@ imported by:
  &#8226;   <a href="#posixpath">posixpath</a>
  &#8226;   <a href="#psutil">psutil</a>
  &#8226;   <a href="#psutil._common">psutil._common</a>
+ &#8226;   <a href="#psutil._compat">psutil._compat</a>
  &#8226;   <a href="#psutil._pswindows">psutil._pswindows</a>
  &#8226;   <a href="#py_compile">py_compile</a>
  &#8226;   <a href="#pycparser.ply.lex">pycparser.ply.lex</a>
  &#8226;   <a href="#pydoc">pydoc</a>
  &#8226;   <a href="#pyi_rth_cryptography_openssl.py">pyi_rth_cryptography_openssl.py</a>
  &#8226;   <a href="#pyi_rth_inspect.py">pyi_rth_inspect.py</a>
+ &#8226;   <a href="#pyi_rth_multiprocessing.py">pyi_rth_multiprocessing.py</a>
  &#8226;   <a href="#pyi_rth_pkgres.py">pyi_rth_pkgres.py</a>
  &#8226;   <a href="#pyi_rth_pythoncom.py">pyi_rth_pythoncom.py</a>
  &#8226;   <a href="#pyi_rth_pywintypes.py">pyi_rth_pywintypes.py</a>
  &#8226;   <a href="#pyi_rth_setuptools.py">pyi_rth_setuptools.py</a>
+ &#8226;   <a href="#pyi_rth_win32comgenpy.py">pyi_rth_win32comgenpy.py</a>
  &#8226;   <a href="#pynput._util">pynput._util</a>
  &#8226;   <a href="#pynput.keyboard._uinput">pynput.keyboard._uinput</a>
  &#8226;   <a href="#pywintypes">pywintypes</a>
@@ -15746,36 +15821,6 @@ imported by:
 </div>
 
 <div class="node">
-  <a name="os.path"></a>
-  <a target="code" href="" type="text/plain"><tt>os.path</tt></a>
-<span class="moduletype">AliasNode</span>  <div class="import">
-imports:
-    <a href="#ntpath">ntpath</a>
- &#8226;   <a href="#os">os</a>
-
-  </div>
-  <div class="import">
-imported by:
-    <a href="#cffi.ffiplatform">cffi.ffiplatform</a>
- &#8226;   <a href="#distutils.file_util">distutils.file_util</a>
- &#8226;   <a href="#os">os</a>
- &#8226;   <a href="#pkg_resources">pkg_resources</a>
- &#8226;   <a href="#pkgutil">pkgutil</a>
- &#8226;   <a href="#py_compile">py_compile</a>
- &#8226;   <a href="#pycparser.ply.yacc">pycparser.ply.yacc</a>
- &#8226;   <a href="#requests.adapters">requests.adapters</a>
- &#8226;   <a href="#setuptools._distutils.file_util">setuptools._distutils.file_util</a>
- &#8226;   <a href="#setuptools.msvc">setuptools.msvc</a>
- &#8226;   <a href="#sysconfig">sysconfig</a>
- &#8226;   <a href="#tracemalloc">tracemalloc</a>
- &#8226;   <a href="#unittest">unittest</a>
- &#8226;   <a href="#unittest.util">unittest.util</a>
-
-  </div>
-
-</div>
-
-<div class="node">
   <a name="packaging"></a>
   <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/lib/site-packages/packaging/__init__.py" type="text/plain"><tt>packaging</tt></a>
 <span class="moduletype">Package</span>  <div class="import">
@@ -15784,6 +15829,7 @@ imports:
  &#8226;   <a href="#packaging._manylinux">packaging._manylinux</a>
  &#8226;   <a href="#packaging._musllinux">packaging._musllinux</a>
  &#8226;   <a href="#packaging.requirements">packaging.requirements</a>
+ &#8226;   <a href="#pkg_resources">pkg_resources</a>
 
   </div>
   <div class="import">
@@ -16259,6 +16305,7 @@ imported by:
  &#8226;   <a href="#pkg_resources._vendor.pyparsing.core">pkg_resources._vendor.pyparsing.core</a>
  &#8226;   <a href="#pkg_resources._vendor.zipp">pkg_resources._vendor.zipp</a>
  &#8226;   <a href="#pyi_rth_pkgres.py">pyi_rth_pkgres.py</a>
+ &#8226;   <a href="#pyi_rth_pkgutil.py">pyi_rth_pkgutil.py</a>
  &#8226;   <a href="#setuptools._distutils.dist">setuptools._distutils.dist</a>
  &#8226;   <a href="#setuptools._distutils.sysconfig">setuptools._distutils.sysconfig</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata">setuptools._vendor.importlib_metadata</a>
@@ -16378,9 +16425,9 @@ imports:
  &#8226;   <a href="#itertools">itertools</a>
  &#8226;   <a href="#linecache">linecache</a>
  &#8226;   <a href="#ntpath">ntpath</a>
+ &#8226;   <a href="#ntpath">ntpath</a>
  &#8226;   <a href="#operator">operator</a>
  &#8226;   <a href="#os">os</a>
- &#8226;   <a href="#os.path">os.path</a>
  &#8226;   <a href="#packaging">packaging</a>
  &#8226;   <a href="#packaging._elffile">packaging._elffile</a>
  &#8226;   <a href="#packaging._manylinux">packaging._manylinux</a>
@@ -16460,7 +16507,8 @@ imports:
   </div>
   <div class="import">
 imported by:
-    <a href="#pkg_resources._vendor">pkg_resources._vendor</a>
+    <a href="#packaging">packaging</a>
+ &#8226;   <a href="#pkg_resources._vendor">pkg_resources._vendor</a>
  &#8226;   <a href="#pkg_resources.extern">pkg_resources.extern</a>
  &#8226;   <a href="#pyi_rth_pkgres.py">pyi_rth_pkgres.py</a>
  &#8226;   <a href="#setuptools._reqs">setuptools._reqs</a>
@@ -17538,8 +17586,8 @@ imports:
  &#8226;   <a href="#importlib.util">importlib.util</a>
  &#8226;   <a href="#inspect">inspect</a>
  &#8226;   <a href="#marshal">marshal</a>
+ &#8226;   <a href="#ntpath">ntpath</a>
  &#8226;   <a href="#os">os</a>
- &#8226;   <a href="#os.path">os.path</a>
  &#8226;   <a href="#re">re</a>
  &#8226;   <a href="#sys">sys</a>
  &#8226;   <a href="#types">types</a>
@@ -17588,6 +17636,7 @@ imported by:
  &#8226;   <a href="#pkg_resources._vendor.appdirs">pkg_resources._vendor.appdirs</a>
  &#8226;   <a href="#pkg_resources._vendor.packaging.markers">pkg_resources._vendor.packaging.markers</a>
  &#8226;   <a href="#pkg_resources._vendor.packaging.tags">pkg_resources._vendor.packaging.tags</a>
+ &#8226;   <a href="#psutil._compat">psutil._compat</a>
  &#8226;   <a href="#pydoc">pydoc</a>
  &#8226;   <a href="#setuptools._distutils.py39compat">setuptools._distutils.py39compat</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata._compat">setuptools._vendor.importlib_metadata._compat</a>
@@ -17718,14 +17767,15 @@ imported by:
   <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/lib/site-packages/psutil/__init__.py" type="text/plain"><tt>psutil</tt></a>
 <span class="moduletype">Package</span>  <div class="import">
 imports:
-    <a href="#collections">collections</a>
+    <a href="#__future__">__future__</a>
+ &#8226;   <a href="#collections">collections</a>
  &#8226;   <a href="#contextlib">contextlib</a>
  &#8226;   <a href="#datetime">datetime</a>
  &#8226;   <a href="#functools">functools</a>
  &#8226;   <a href="#os">os</a>
  &#8226;   <a href="#psutil">psutil</a>
  &#8226;   <a href="#psutil._common">psutil._common</a>
- &#8226;   <a href="#psutil._ntuples">psutil._ntuples</a>
+ &#8226;   <a href="#psutil._compat">psutil._compat</a>
  &#8226;   <a href="#psutil._psutil_windows">psutil._psutil_windows</a>
  &#8226;   <a href="#psutil._pswindows">psutil._pswindows</a>
  &#8226;   <a href="#pwd">pwd</a>
@@ -17742,7 +17792,7 @@ imported by:
     <a href="#keylogger">keylogger</a>
  &#8226;   <a href="#psutil">psutil</a>
  &#8226;   <a href="#psutil._common">psutil._common</a>
- &#8226;   <a href="#psutil._ntuples">psutil._ntuples</a>
+ &#8226;   <a href="#psutil._compat">psutil._compat</a>
  &#8226;   <a href="#psutil._psutil_windows">psutil._psutil_windows</a>
  &#8226;   <a href="#psutil._pswindows">psutil._pswindows</a>
 
@@ -17755,15 +17805,16 @@ imported by:
   <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/lib/site-packages/psutil/_common.py" type="text/plain"><tt>psutil._common</tt></a>
 <span class="moduletype">SourceModule</span>  <div class="import">
 imports:
-    <a href="#collections">collections</a>
+    <a href="#__future__">__future__</a>
+ &#8226;   <a href="#collections">collections</a>
+ &#8226;   <a href="#contextlib">contextlib</a>
  &#8226;   <a href="#ctypes">ctypes</a>
  &#8226;   <a href="#enum">enum</a>
+ &#8226;   <a href="#errno">errno</a>
  &#8226;   <a href="#functools">functools</a>
  &#8226;   <a href="#inspect">inspect</a>
- &#8226;   <a href="#ipaddress">ipaddress</a>
  &#8226;   <a href="#os">os</a>
  &#8226;   <a href="#psutil">psutil</a>
- &#8226;   <a href="#psutil._ntuples">psutil._ntuples</a>
  &#8226;   <a href="#socket">socket</a>
  &#8226;   <a href="#stat">stat</a>
  &#8226;   <a href="#sys">sys</a>
@@ -17774,7 +17825,6 @@ imports:
   <div class="import">
 imported by:
     <a href="#psutil">psutil</a>
- &#8226;   <a href="#psutil._ntuples">psutil._ntuples</a>
  &#8226;   <a href="#psutil._pswindows">psutil._pswindows</a>
 
   </div>
@@ -17782,19 +17832,31 @@ imported by:
 </div>
 
 <div class="node">
-  <a name="psutil._ntuples"></a>
-  <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/lib/site-packages/psutil/_ntuples.py" type="text/plain"><tt>psutil._ntuples</tt></a>
+  <a name="psutil._compat"></a>
+  <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/lib/site-packages/psutil/_compat.py" type="text/plain"><tt>psutil._compat</tt></a>
 <span class="moduletype">SourceModule</span>  <div class="import">
 imports:
     <a href="#collections">collections</a>
+ &#8226;   <a href="#contextlib">contextlib</a>
+ &#8226;   <a href="#dummy_threading">dummy_threading</a>
+ &#8226;   <a href="#errno">errno</a>
+ &#8226;   <a href="#fcntl">fcntl</a>
+ &#8226;   <a href="#functools">functools</a>
+ &#8226;   <a href="#os">os</a>
+ &#8226;   <a href="#platform">platform</a>
  &#8226;   <a href="#psutil">psutil</a>
- &#8226;   <a href="#psutil._common">psutil._common</a>
+ &#8226;   <a href="#shutil">shutil</a>
+ &#8226;   <a href="#struct">struct</a>
+ &#8226;   <a href="#subprocess">subprocess</a>
+ &#8226;   <a href="#sys">sys</a>
+ &#8226;   <a href="#termios">termios</a>
+ &#8226;   <a href="#threading">threading</a>
+ &#8226;   <a href="#types">types</a>
 
   </div>
   <div class="import">
 imported by:
     <a href="#psutil">psutil</a>
- &#8226;   <a href="#psutil._common">psutil._common</a>
  &#8226;   <a href="#psutil._pswindows">psutil._pswindows</a>
 
   </div>
@@ -17822,17 +17884,18 @@ imported by:
   <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/lib/site-packages/psutil/_pswindows.py" type="text/plain"><tt>psutil._pswindows</tt></a>
 <span class="moduletype">SourceModule</span>  <div class="import">
 imports:
-    <a href="#contextlib">contextlib</a>
+    <a href="#collections">collections</a>
+ &#8226;   <a href="#contextlib">contextlib</a>
  &#8226;   <a href="#enum">enum</a>
+ &#8226;   <a href="#errno">errno</a>
  &#8226;   <a href="#functools">functools</a>
  &#8226;   <a href="#os">os</a>
  &#8226;   <a href="#psutil">psutil</a>
  &#8226;   <a href="#psutil._common">psutil._common</a>
- &#8226;   <a href="#psutil._ntuples">psutil._ntuples</a>
+ &#8226;   <a href="#psutil._compat">psutil._compat</a>
  &#8226;   <a href="#psutil._psutil_windows">psutil._psutil_windows</a>
  &#8226;   <a href="#signal">signal</a>
  &#8226;   <a href="#sys">sys</a>
- &#8226;   <a href="#threading">threading</a>
  &#8226;   <a href="#time">time</a>
 
   </div>
@@ -17878,8 +17941,8 @@ imports:
  &#8226;   <a href="#importlib._bootstrap_external">importlib._bootstrap_external</a>
  &#8226;   <a href="#importlib.machinery">importlib.machinery</a>
  &#8226;   <a href="#importlib.util">importlib.util</a>
+ &#8226;   <a href="#ntpath">ntpath</a>
  &#8226;   <a href="#os">os</a>
- &#8226;   <a href="#os.path">os.path</a>
  &#8226;   <a href="#sys">sys</a>
  &#8226;   <a href="#traceback">traceback</a>
 
@@ -18074,7 +18137,7 @@ imports:
     <a href="#base64">base64</a>
  &#8226;   <a href="#cPickle">cPickle</a>
  &#8226;   <a href="#inspect">inspect</a>
- &#8226;   <a href="#os.path">os.path</a>
+ &#8226;   <a href="#ntpath">ntpath</a>
  &#8226;   <a href="#pickle">pickle</a>
  &#8226;   <a href="#pycparser.ply">pycparser.ply</a>
  &#8226;   <a href="#pycparser.ply.lex">pycparser.ply.lex</a>
@@ -18294,13 +18357,12 @@ imports:
     <a href="#contextlib">contextlib</a>
  &#8226;   <a href="#functools">functools</a>
  &#8226;   <a href="#importlib">importlib</a>
- &#8226;   <a href="#inspect">inspect</a>
  &#8226;   <a href="#os">os</a>
  &#8226;   <a href="#pynput">pynput</a>
  &#8226;   <a href="#pynput._util">pynput._util</a>
+ &#8226;   <a href="#queue">queue</a>
  &#8226;   <a href="#six">six</a>
  &#8226;   <a href="#six.moves">six.moves</a>
- &#8226;   <a href="#six.moves.queue">six.moves.queue</a>
  &#8226;   <a href="#sys">sys</a>
  &#8226;   <a href="#threading">threading</a>
  &#8226;   <a href="#time">time</a>
@@ -19091,9 +19153,26 @@ imported by:
  &#8226;   <a href="#multiprocessing.pool">multiprocessing.pool</a>
  &#8226;   <a href="#multiprocessing.queues">multiprocessing.queues</a>
  &#8226;   <a href="#pkg_resources._vendor.more_itertools.more">pkg_resources._vendor.more_itertools.more</a>
+ &#8226;   <a href="#queue">queue</a>
  &#8226;   <a href="#setuptools._vendor.more_itertools.more">setuptools._vendor.more_itertools.more</a>
- &#8226;   <a href="#six.moves.queue">six.moves.queue</a>
  &#8226;   <a href="#urllib3.connectionpool">urllib3.connectionpool</a>
+
+  </div>
+
+</div>
+
+<div class="node">
+  <a name="queue"></a>
+  <a target="code" href="" type="text/plain"><tt>queue</tt></a>
+<span class="moduletype">AliasNode</span>  <div class="import">
+imports:
+    <a href="#queue">queue</a>
+
+  </div>
+  <div class="import">
+imported by:
+    <a href="#pynput._util">pynput._util</a>
+ &#8226;   <a href="#six.moves">six.moves</a>
 
   </div>
 
@@ -19519,7 +19598,7 @@ imported by:
   <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/lib/site-packages/requests/adapters.py" type="text/plain"><tt>requests.adapters</tt></a>
 <span class="moduletype">SourceModule</span>  <div class="import">
 imports:
-    <a href="#os.path">os.path</a>
+    <a href="#ntpath">ntpath</a>
  &#8226;   <a href="#requests">requests</a>
  &#8226;   <a href="#requests.auth">requests.auth</a>
  &#8226;   <a href="#requests.compat">requests.compat</a>
@@ -19529,13 +19608,11 @@ imports:
  &#8226;   <a href="#requests.structures">requests.structures</a>
  &#8226;   <a href="#requests.utils">requests.utils</a>
  &#8226;   <a href="#socket">socket</a>
- &#8226;   <a href="#typing">typing</a>
  &#8226;   <a href="#urllib3.contrib.socks">urllib3.contrib.socks</a>
  &#8226;   <a href="#urllib3.exceptions">urllib3.exceptions</a>
  &#8226;   <a href="#urllib3.poolmanager">urllib3.poolmanager</a>
  &#8226;   <a href="#urllib3.util">urllib3.util</a>
  &#8226;   <a href="#urllib3.util.retry">urllib3.util.retry</a>
- &#8226;   <a href="#warnings">warnings</a>
 
   </div>
   <div class="import">
@@ -19615,12 +19692,13 @@ imported by:
   <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/lib/site-packages/requests/compat.py" type="text/plain"><tt>requests.compat</tt></a>
 <span class="moduletype">SourceModule</span>  <div class="import">
 imports:
-    <a href="#collections">collections</a>
+    <a href="#chardet">chardet</a>
+ &#8226;   <a href="#charset_normalizer">charset_normalizer</a>
+ &#8226;   <a href="#collections">collections</a>
  &#8226;   <a href="#collections.abc">collections.abc</a>
  &#8226;   <a href="#http">http</a>
  &#8226;   <a href="#http.cookiejar">http.cookiejar</a>
  &#8226;   <a href="#http.cookies">http.cookies</a>
- &#8226;   <a href="#importlib">importlib</a>
  &#8226;   <a href="#io">io</a>
  &#8226;   <a href="#json">json</a>
  &#8226;   <a href="#requests">requests</a>
@@ -19628,7 +19706,6 @@ imports:
  &#8226;   <a href="#sys">sys</a>
  &#8226;   <a href="#urllib.parse">urllib.parse</a>
  &#8226;   <a href="#urllib.request">urllib.request</a>
- &#8226;   <a href="#urllib3">urllib3</a>
 
   </div>
   <div class="import">
@@ -19639,7 +19716,6 @@ imported by:
  &#8226;   <a href="#requests.cookies">requests.cookies</a>
  &#8226;   <a href="#requests.exceptions">requests.exceptions</a>
  &#8226;   <a href="#requests.models">requests.models</a>
- &#8226;   <a href="#requests.packages">requests.packages</a>
  &#8226;   <a href="#requests.sessions">requests.sessions</a>
  &#8226;   <a href="#requests.structures">requests.structures</a>
  &#8226;   <a href="#requests.utils">requests.utils</a>
@@ -19754,9 +19830,11 @@ imported by:
   <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/lib/site-packages/requests/packages.py" type="text/plain"><tt>requests.packages</tt></a>
 <span class="moduletype">SourceModule</span>  <div class="import">
 imports:
-    <a href="#requests">requests</a>
- &#8226;   <a href="#requests.compat">requests.compat</a>
+    <a href="#chardet">chardet</a>
+ &#8226;   <a href="#charset_normalizer">charset_normalizer</a>
+ &#8226;   <a href="#requests">requests</a>
  &#8226;   <a href="#sys">sys</a>
+ &#8226;   <a href="#warnings">warnings</a>
 
   </div>
   <div class="import">
@@ -21256,8 +21334,8 @@ imports:
  &#8226;   <a href="#distutils.errors">distutils.errors</a>
  &#8226;   <a href="#distutils.log">distutils.log</a>
  &#8226;   <a href="#errno">errno</a>
+ &#8226;   <a href="#ntpath">ntpath</a>
  &#8226;   <a href="#os">os</a>
- &#8226;   <a href="#os.path">os.path</a>
  &#8226;   <a href="#setuptools._distutils">setuptools._distutils</a>
  &#8226;   <a href="#stat">stat</a>
 
@@ -23901,8 +23979,8 @@ imports:
  &#8226;   <a href="#io">io</a>
  &#8226;   <a href="#itertools">itertools</a>
  &#8226;   <a href="#json">json</a>
+ &#8226;   <a href="#ntpath">ntpath</a>
  &#8226;   <a href="#os">os</a>
- &#8226;   <a href="#os.path">os.path</a>
  &#8226;   <a href="#platform">platform</a>
  &#8226;   <a href="#setuptools">setuptools</a>
  &#8226;   <a href="#setuptools.monkey">setuptools.monkey</a>
@@ -24078,6 +24156,8 @@ imported by:
  &#8226;   <a href="#http.server">http.server</a>
  &#8226;   <a href="#multiprocessing.util">multiprocessing.util</a>
  &#8226;   <a href="#pkg_resources._vendor.jaraco.context">pkg_resources._vendor.jaraco.context</a>
+ &#8226;   <a href="#psutil._compat">psutil._compat</a>
+ &#8226;   <a href="#pyi_rth_win32comgenpy.py">pyi_rth_win32comgenpy.py</a>
  &#8226;   <a href="#setuptools._vendor.jaraco.context">setuptools._vendor.jaraco.context</a>
  &#8226;   <a href="#setuptools.archive_util">setuptools.archive_util</a>
  &#8226;   <a href="#stealer">stealer</a>
@@ -24206,30 +24286,13 @@ imported by:
   <a target="code" href="" type="text/plain"><tt>six.moves</tt></a>
 <span class="moduletype">RuntimePackage</span>  <div class="import">
 imports:
-    <a href="#six">six</a>
- &#8226;   <a href="#six.moves.queue">six.moves.queue</a>
-
-  </div>
-  <div class="import">
-imported by:
-    <a href="#pynput._util">pynput._util</a>
-
-  </div>
-
-</div>
-
-<div class="node">
-  <a name="six.moves.queue"></a>
-  <a target="code" href="" type="text/plain"><tt>six.moves.queue</tt></a>
-<span class="moduletype">AliasNode</span>  <div class="import">
-imports:
     <a href="#queue">queue</a>
+ &#8226;   <a href="#six">six</a>
 
   </div>
   <div class="import">
 imported by:
     <a href="#pynput._util">pynput._util</a>
- &#8226;   <a href="#six.moves">six.moves</a>
 
   </div>
 
@@ -24648,8 +24711,6 @@ imported by:
     <a href="#Cryptodome.Cipher._mode_ccm">Cryptodome.Cipher._mode_ccm</a>
  &#8226;   <a href="#Cryptodome.Cipher._mode_ctr">Cryptodome.Cipher._mode_ctr</a>
  &#8226;   <a href="#Cryptodome.Cipher._mode_eax">Cryptodome.Cipher._mode_eax</a>
- &#8226;   <a href="#Cryptodome.Cipher._mode_kw">Cryptodome.Cipher._mode_kw</a>
- &#8226;   <a href="#Cryptodome.Cipher._mode_kwp">Cryptodome.Cipher._mode_kwp</a>
  &#8226;   <a href="#Cryptodome.Cipher._mode_ocb">Cryptodome.Cipher._mode_ocb</a>
  &#8226;   <a href="#Cryptodome.Protocol.KDF">Cryptodome.Protocol.KDF</a>
  &#8226;   <a href="#Cryptodome.Util.number">Cryptodome.Util.number</a>
@@ -24670,6 +24731,7 @@ imported by:
  &#8226;   <a href="#pkg_resources._vendor.packaging._musllinux">pkg_resources._vendor.packaging._musllinux</a>
  &#8226;   <a href="#platform">platform</a>
  &#8226;   <a href="#plistlib">plistlib</a>
+ &#8226;   <a href="#psutil._compat">psutil._compat</a>
  &#8226;   <a href="#requests.utils">requests.utils</a>
  &#8226;   <a href="#setuptools._vendor.packaging._manylinux">setuptools._vendor.packaging._manylinux</a>
  &#8226;   <a href="#setuptools._vendor.packaging._musllinux">setuptools._vendor.packaging._musllinux</a>
@@ -24732,6 +24794,7 @@ imported by:
  &#8226;   <a href="#pkg_resources._vendor.packaging._musllinux">pkg_resources._vendor.packaging._musllinux</a>
  &#8226;   <a href="#platform">platform</a>
  &#8226;   <a href="#psutil">psutil</a>
+ &#8226;   <a href="#psutil._compat">psutil._compat</a>
  &#8226;   <a href="#pycparser">pycparser</a>
  &#8226;   <a href="#pydoc">pydoc</a>
  &#8226;   <a href="#pyi_rth_multiprocessing.py">pyi_rth_multiprocessing.py</a>
@@ -24768,6 +24831,8 @@ imported by:
  &#8226;   <a href="#_distutils_hack">_distutils_hack</a>
  &#8226;   <a href="#_osx_support">_osx_support</a>
  &#8226;   <a href="#_pydecimal">_pydecimal</a>
+ &#8226;   <a href="#_pyi_rth_utils">_pyi_rth_utils</a>
+ &#8226;   <a href="#_pyi_rth_utils.tempfile">_pyi_rth_utils.tempfile</a>
  &#8226;   <a href="#_sitebuiltins">_sitebuiltins</a>
  &#8226;   <a href="#argparse">argparse</a>
  &#8226;   <a href="#ast">ast</a>
@@ -24913,6 +24978,7 @@ imported by:
  &#8226;   <a href="#pprint">pprint</a>
  &#8226;   <a href="#psutil">psutil</a>
  &#8226;   <a href="#psutil._common">psutil._common</a>
+ &#8226;   <a href="#psutil._compat">psutil._compat</a>
  &#8226;   <a href="#psutil._pswindows">psutil._pswindows</a>
  &#8226;   <a href="#py_compile">py_compile</a>
  &#8226;   <a href="#pycparser.c_ast">pycparser.c_ast</a>
@@ -24923,6 +24989,7 @@ imported by:
  &#8226;   <a href="#pyi_rth_inspect.py">pyi_rth_inspect.py</a>
  &#8226;   <a href="#pyi_rth_multiprocessing.py">pyi_rth_multiprocessing.py</a>
  &#8226;   <a href="#pyi_rth_pkgres.py">pyi_rth_pkgres.py</a>
+ &#8226;   <a href="#pyi_rth_pkgutil.py">pyi_rth_pkgutil.py</a>
  &#8226;   <a href="#pyi_rth_pythoncom.py">pyi_rth_pythoncom.py</a>
  &#8226;   <a href="#pyi_rth_pywintypes.py">pyi_rth_pywintypes.py</a>
  &#8226;   <a href="#pynput._util">pynput._util</a>
@@ -25029,9 +25096,11 @@ imported by:
  &#8226;   <a href="#webbrowser">webbrowser</a>
  &#8226;   <a href="#win32com">win32com</a>
  &#8226;   <a href="#win32com.client">win32com.client</a>
+ &#8226;   <a href="#win32com.client.build">win32com.client.build</a>
  &#8226;   <a href="#win32com.client.gencache">win32com.client.gencache</a>
  &#8226;   <a href="#win32com.client.genpy">win32com.client.genpy</a>
  &#8226;   <a href="#win32com.client.makepy">win32com.client.makepy</a>
+ &#8226;   <a href="#win32com.server.dispatcher">win32com.server.dispatcher</a>
  &#8226;   <a href="#win32com.server.exception">win32com.server.exception</a>
  &#8226;   <a href="#win32com.server.policy">win32com.server.policy</a>
  &#8226;   <a href="#win32traceutil">win32traceutil</a>
@@ -25055,8 +25124,8 @@ imported by:
 imports:
     <a href="#_aix_support">_aix_support</a>
  &#8226;   <a href="#_imp">_imp</a>
+ &#8226;   <a href="#ntpath">ntpath</a>
  &#8226;   <a href="#os">os</a>
- &#8226;   <a href="#os.path">os.path</a>
  &#8226;   <a href="#pprint">pprint</a>
  &#8226;   <a href="#re">re</a>
  &#8226;   <a href="#sys">sys</a>
@@ -25144,6 +25213,7 @@ imports:
   <div class="import">
 imported by:
     <a href="#_osx_support">_osx_support</a>
+ &#8226;   <a href="#_pyi_rth_utils.tempfile">_pyi_rth_utils.tempfile</a>
  &#8226;   <a href="#asyncio.windows_utils">asyncio.windows_utils</a>
  &#8226;   <a href="#cgi">cgi</a>
  &#8226;   <a href="#ctypes.util">ctypes.util</a>
@@ -25180,6 +25250,7 @@ imported by:
 <span class="moduletype">MissingModule</span>  <div class="import">
 imported by:
     <a href="#getpass">getpass</a>
+ &#8226;   <a href="#psutil._compat">psutil._compat</a>
  &#8226;   <a href="#tty">tty</a>
 
   </div>
@@ -25281,8 +25352,9 @@ imported by:
  &#8226;   <a href="#pkg_resources._vendor.pyparsing.core">pkg_resources._vendor.pyparsing.core</a>
  &#8226;   <a href="#psutil">psutil</a>
  &#8226;   <a href="#psutil._common">psutil._common</a>
- &#8226;   <a href="#psutil._pswindows">psutil._pswindows</a>
+ &#8226;   <a href="#psutil._compat">psutil._compat</a>
  &#8226;   <a href="#pydoc">pydoc</a>
+ &#8226;   <a href="#pyi_rth_multiprocessing.py">pyi_rth_multiprocessing.py</a>
  &#8226;   <a href="#pynput._util">pynput._util</a>
  &#8226;   <a href="#pynput._util.win32">pynput._util.win32</a>
  &#8226;   <a href="#pynput.keyboard._base">pynput.keyboard._base</a>
@@ -25483,7 +25555,7 @@ imports:
  &#8226;   <a href="#fnmatch">fnmatch</a>
  &#8226;   <a href="#functools">functools</a>
  &#8226;   <a href="#linecache">linecache</a>
- &#8226;   <a href="#os.path">os.path</a>
+ &#8226;   <a href="#ntpath">ntpath</a>
  &#8226;   <a href="#pickle">pickle</a>
 
   </div>
@@ -25534,9 +25606,7 @@ imports:
   </div>
   <div class="import">
 imported by:
-    <a href="#Cryptodome.Cipher._mode_kw">Cryptodome.Cipher._mode_kw</a>
- &#8226;   <a href="#Cryptodome.Cipher._mode_kwp">Cryptodome.Cipher._mode_kwp</a>
- &#8226;   <a href="#_weakrefset">_weakrefset</a>
+    <a href="#_weakrefset">_weakrefset</a>
  &#8226;   <a href="#asyncio.coroutines">asyncio.coroutines</a>
  &#8226;   <a href="#asyncio.futures">asyncio.futures</a>
  &#8226;   <a href="#asyncio.queues">asyncio.queues</a>
@@ -25585,6 +25655,7 @@ imported by:
  &#8226;   <a href="#pkg_resources._vendor.pyparsing.util">pkg_resources._vendor.pyparsing.util</a>
  &#8226;   <a href="#pkgutil">pkgutil</a>
  &#8226;   <a href="#pprint">pprint</a>
+ &#8226;   <a href="#psutil._compat">psutil._compat</a>
  &#8226;   <a href="#pycparser.ply.lex">pycparser.ply.lex</a>
  &#8226;   <a href="#pycparser.ply.yacc">pycparser.ply.yacc</a>
  &#8226;   <a href="#pydoc">pydoc</a>
@@ -25617,8 +25688,8 @@ imported by:
  &#8226;   <a href="#urllib3.util.retry">urllib3.util.retry</a>
  &#8226;   <a href="#urllib3.util.util">urllib3.util.util</a>
  &#8226;   <a href="#win32com">win32com</a>
+ &#8226;   <a href="#win32com.client">win32com.client</a>
  &#8226;   <a href="#win32com.client.dynamic">win32com.client.dynamic</a>
- &#8226;   <a href="#win32com.client.gencache">win32com.client.gencache</a>
  &#8226;   <a href="#win32com.server.policy">win32com.server.policy</a>
 
   </div>
@@ -25643,9 +25714,7 @@ imports:
   </div>
   <div class="import">
 imported by:
-    <a href="#Cryptodome.Cipher._mode_kw">Cryptodome.Cipher._mode_kw</a>
- &#8226;   <a href="#Cryptodome.Cipher._mode_kwp">Cryptodome.Cipher._mode_kwp</a>
- &#8226;   <a href="#asyncio.staggered">asyncio.staggered</a>
+    <a href="#asyncio.staggered">asyncio.staggered</a>
  &#8226;   <a href="#charset_normalizer.api">charset_normalizer.api</a>
  &#8226;   <a href="#charset_normalizer.cd">charset_normalizer.cd</a>
  &#8226;   <a href="#charset_normalizer.legacy">charset_normalizer.legacy</a>
@@ -25736,7 +25805,6 @@ imported by:
  &#8226;   <a href="#pkg_resources._vendor.pyparsing.testing">pkg_resources._vendor.pyparsing.testing</a>
  &#8226;   <a href="#pkg_resources._vendor.pyparsing.unicode">pkg_resources._vendor.pyparsing.unicode</a>
  &#8226;   <a href="#pkg_resources._vendor.pyparsing.util">pkg_resources._vendor.pyparsing.util</a>
- &#8226;   <a href="#requests.adapters">requests.adapters</a>
  &#8226;   <a href="#setuptools._path">setuptools._path</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata">setuptools._vendor.importlib_metadata</a>
  &#8226;   <a href="#setuptools._vendor.importlib_metadata._compat">setuptools._vendor.importlib_metadata._compat</a>
@@ -25811,8 +25879,6 @@ imported by:
  &#8226;   <a href="#urllib3.util.timeout">urllib3.util.timeout</a>
  &#8226;   <a href="#urllib3.util.url">urllib3.util.url</a>
  &#8226;   <a href="#urllib3.util.util">urllib3.util.util</a>
- &#8226;   <a href="#win32com.client.gencache">win32com.client.gencache</a>
- &#8226;   <a href="#win32com.server.dispatcher">win32com.server.dispatcher</a>
 
   </div>
 
@@ -25897,7 +25963,7 @@ imported by:
   <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/lib/unittest/__init__.py" type="text/plain"><tt>unittest</tt></a>
 <span class="moduletype">Package</span>  <div class="import">
 imports:
-    <a href="#os.path">os.path</a>
+    <a href="#ntpath">ntpath</a>
  &#8226;   <a href="#unittest">unittest</a>
  &#8226;   <a href="#unittest.async_case">unittest.async_case</a>
  &#8226;   <a href="#unittest.case">unittest.case</a>
@@ -26170,7 +26236,7 @@ imported by:
 <span class="moduletype">SourceModule</span>  <div class="import">
 imports:
     <a href="#collections">collections</a>
- &#8226;   <a href="#os.path">os.path</a>
+ &#8226;   <a href="#ntpath">ntpath</a>
  &#8226;   <a href="#unittest">unittest</a>
 
   </div>
@@ -26359,7 +26425,6 @@ imports:
   <div class="import">
 imported by:
     <a href="#requests">requests</a>
- &#8226;   <a href="#requests.compat">requests.compat</a>
  &#8226;   <a href="#urllib3">urllib3</a>
  &#8226;   <a href="#urllib3._base_connection">urllib3._base_connection</a>
  &#8226;   <a href="#urllib3._collections">urllib3._collections</a>
@@ -27555,11 +27620,10 @@ imported by:
  &#8226;   <a href="#pycparser.ply.yacc">pycparser.ply.yacc</a>
  &#8226;   <a href="#pycparser.plyparser">pycparser.plyparser</a>
  &#8226;   <a href="#pydoc">pydoc</a>
- &#8226;   <a href="#pyi_rth_pkgres.py">pyi_rth_pkgres.py</a>
  &#8226;   <a href="#random">random</a>
  &#8226;   <a href="#requests">requests</a>
- &#8226;   <a href="#requests.adapters">requests.adapters</a>
  &#8226;   <a href="#requests.auth">requests.auth</a>
+ &#8226;   <a href="#requests.packages">requests.packages</a>
  &#8226;   <a href="#requests.utils">requests.utils</a>
  &#8226;   <a href="#runpy">runpy</a>
  &#8226;   <a href="#setuptools">setuptools</a>
@@ -27621,7 +27685,6 @@ imported by:
  &#8226;   <a href="#urllib3.poolmanager">urllib3.poolmanager</a>
  &#8226;   <a href="#urllib3.response">urllib3.response</a>
  &#8226;   <a href="#urllib3.util.ssl_">urllib3.util.ssl_</a>
- &#8226;   <a href="#winerror">winerror</a>
  &#8226;   <a href="#zipfile">zipfile</a>
 
   </div>
@@ -27728,7 +27791,6 @@ imported by:
 <span class="moduletype">Package</span>  <div class="import">
 imports:
     <a href="#'win32com.gen_py'">'win32com.gen_py'</a>
- &#8226;   <a href="#__future__">__future__</a>
  &#8226;   <a href="#os">os</a>
  &#8226;   <a href="#pythoncom">pythoncom</a>
  &#8226;   <a href="#sys">sys</a>
@@ -27741,8 +27803,10 @@ imports:
   </div>
   <div class="import">
 imported by:
-    <a href="#win32com.client">win32com.client</a>
+    <a href="#pyi_rth_win32comgenpy.py">pyi_rth_win32comgenpy.py</a>
+ &#8226;   <a href="#win32com.client">win32com.client</a>
  &#8226;   <a href="#win32com.client.gencache">win32com.client.gencache</a>
+ &#8226;   <a href="#win32com.client.genpy">win32com.client.genpy</a>
  &#8226;   <a href="#win32com.server">win32com.server</a>
  &#8226;   <a href="#win32com.server.dispatcher">win32com.server.dispatcher</a>
  &#8226;   <a href="#win32com.server.policy">win32com.server.policy</a>
@@ -27759,11 +27823,10 @@ imported by:
   <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/lib/site-packages/win32com/client/__init__.py" type="text/plain"><tt>win32com.client</tt></a>
 <span class="moduletype">Package</span>  <div class="import">
 imports:
-    <a href="#__future__">__future__</a>
- &#8226;   <a href="#itertools">itertools</a>
- &#8226;   <a href="#pythoncom">pythoncom</a>
+    <a href="#pythoncom">pythoncom</a>
  &#8226;   <a href="#pywintypes">pywintypes</a>
  &#8226;   <a href="#sys">sys</a>
+ &#8226;   <a href="#types">types</a>
  &#8226;   <a href="#win32com">win32com</a>
  &#8226;   <a href="#win32com.client">win32com.client</a>
  &#8226;   <a href="#win32com.client.CLSIDToClass">win32com.client.CLSIDToClass</a>
@@ -27800,8 +27863,7 @@ imported by:
   <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/lib/site-packages/win32com/client/CLSIDToClass.py" type="text/plain"><tt>win32com.client.CLSIDToClass</tt></a>
 <span class="moduletype">SourceModule</span>  <div class="import">
 imports:
-    <a href="#__future__">__future__</a>
- &#8226;   <a href="#win32com.client">win32com.client</a>
+    <a href="#win32com.client">win32com.client</a>
 
   </div>
   <div class="import">
@@ -27818,13 +27880,12 @@ imported by:
   <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/lib/site-packages/win32com/client/build.py" type="text/plain"><tt>win32com.client.build</tt></a>
 <span class="moduletype">SourceModule</span>  <div class="import">
 imports:
-    <a href="#builtins">builtins</a>
- &#8226;   <a href="#datetime">datetime</a>
- &#8226;   <a href="#itertools">itertools</a>
+    <a href="#datetime">datetime</a>
  &#8226;   <a href="#keyword">keyword</a>
  &#8226;   <a href="#pythoncom">pythoncom</a>
  &#8226;   <a href="#pywintypes">pywintypes</a>
  &#8226;   <a href="#string">string</a>
+ &#8226;   <a href="#sys">sys</a>
  &#8226;   <a href="#win32com.client">win32com.client</a>
  &#8226;   <a href="#winerror">winerror</a>
 
@@ -27845,8 +27906,7 @@ imported by:
   <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/lib/site-packages/win32com/client/dynamic.py" type="text/plain"><tt>win32com.client.dynamic</tt></a>
 <span class="moduletype">SourceModule</span>  <div class="import">
 imports:
-    <a href="#itertools">itertools</a>
- &#8226;   <a href="#pythoncom">pythoncom</a>
+    <a href="#pythoncom">pythoncom</a>
  &#8226;   <a href="#pywintypes">pywintypes</a>
  &#8226;   <a href="#traceback">traceback</a>
  &#8226;   <a href="#types">types</a>
@@ -27869,9 +27929,7 @@ imported by:
   <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/lib/site-packages/win32com/client/gencache.py" type="text/plain"><tt>win32com.client.gencache</tt></a>
 <span class="moduletype">SourceModule</span>  <div class="import">
 imports:
-    <a href="#__future__">__future__</a>
- &#8226;   <a href="#contextlib">contextlib</a>
- &#8226;   <a href="#getopt">getopt</a>
+    <a href="#getopt">getopt</a>
  &#8226;   <a href="#glob">glob</a>
  &#8226;   <a href="#importlib">importlib</a>
  &#8226;   <a href="#io">io</a>
@@ -27881,21 +27939,17 @@ imports:
  &#8226;   <a href="#pywintypes">pywintypes</a>
  &#8226;   <a href="#shutil">shutil</a>
  &#8226;   <a href="#sys">sys</a>
- &#8226;   <a href="#types">types</a>
- &#8226;   <a href="#typing">typing</a>
  &#8226;   <a href="#win32com">win32com</a>
  &#8226;   <a href="#win32com.client">win32com.client</a>
  &#8226;   <a href="#win32com.client.CLSIDToClass">win32com.client.CLSIDToClass</a>
  &#8226;   <a href="#win32com.client.genpy">win32com.client.genpy</a>
  &#8226;   <a href="#win32com.client.makepy">win32com.client.makepy</a>
- &#8226;   <a href="#win32event">win32event</a>
  &#8226;   <a href="#zipfile">zipfile</a>
 
   </div>
   <div class="import">
 imported by:
     <a href="#win32com.client">win32com.client</a>
- &#8226;   <a href="#win32com.client.genpy">win32com.client.genpy</a>
  &#8226;   <a href="#win32com.client.makepy">win32com.client.makepy</a>
  &#8226;   <a href="#win32com.universal">win32com.universal</a>
 
@@ -27908,14 +27962,13 @@ imported by:
   <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/lib/site-packages/win32com/client/genpy.py" type="text/plain"><tt>win32com.client.genpy</tt></a>
 <span class="moduletype">SourceModule</span>  <div class="import">
 imports:
-    <a href="#itertools">itertools</a>
- &#8226;   <a href="#os">os</a>
+    <a href="#os">os</a>
  &#8226;   <a href="#pythoncom">pythoncom</a>
  &#8226;   <a href="#sys">sys</a>
  &#8226;   <a href="#time">time</a>
+ &#8226;   <a href="#win32com">win32com</a>
  &#8226;   <a href="#win32com.client">win32com.client</a>
  &#8226;   <a href="#win32com.client.build">win32com.client.build</a>
- &#8226;   <a href="#win32com.client.gencache">win32com.client.gencache</a>
 
   </div>
   <div class="import">
@@ -27933,7 +27986,8 @@ imported by:
   <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/lib/site-packages/win32com/client/makepy.py" type="text/plain"><tt>win32com.client.makepy</tt></a>
 <span class="moduletype">SourceModule</span>  <div class="import">
 imports:
-    <a href="#getopt">getopt</a>
+    <a href="#codecs">codecs</a>
+ &#8226;   <a href="#getopt">getopt</a>
  &#8226;   <a href="#importlib">importlib</a>
  &#8226;   <a href="#os">os</a>
  &#8226;   <a href="#pythoncom">pythoncom</a>
@@ -28024,10 +28078,9 @@ imported by:
   <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/lib/site-packages/win32com/server/dispatcher.py" type="text/plain"><tt>win32com.server.dispatcher</tt></a>
 <span class="moduletype">SourceModule</span>  <div class="import">
 imports:
-    <a href="#__future__">__future__</a>
- &#8226;   <a href="#pythoncom">pythoncom</a>
+    <a href="#pythoncom">pythoncom</a>
+ &#8226;   <a href="#sys">sys</a>
  &#8226;   <a href="#traceback">traceback</a>
- &#8226;   <a href="#typing">typing</a>
  &#8226;   <a href="#win32api">win32api</a>
  &#8226;   <a href="#win32com">win32com</a>
  &#8226;   <a href="#win32com.server">win32com.server</a>
@@ -28039,7 +28092,8 @@ imports:
   </div>
   <div class="import">
 imported by:
-    <a href="#win32com.server.util">win32com.server.util</a>
+    <a href="#win32com.server.policy">win32com.server.policy</a>
+ &#8226;   <a href="#win32com.server.util">win32com.server.util</a>
 
   </div>
 
@@ -28078,6 +28132,7 @@ imports:
  &#8226;   <a href="#win32com">win32com</a>
  &#8226;   <a href="#win32com.client">win32com.client</a>
  &#8226;   <a href="#win32com.server">win32com.server</a>
+ &#8226;   <a href="#win32com.server.dispatcher">win32com.server.dispatcher</a>
  &#8226;   <a href="#win32com.server.exception">win32com.server.exception</a>
  &#8226;   <a href="#win32com.universal">win32com.universal</a>
  &#8226;   <a href="#win32com.util">win32com.util</a>
@@ -28238,16 +28293,6 @@ imported by:
 </div>
 
 <div class="node">
-  <a name="win32event"></a>
-  <tt>win32event</tt> <span class="moduletype"><tt>C:\Users\GT COMPUTER\AppData\Local\Programs\Python\Python310\lib\site-packages\win32\win32event.pyd</tt></span>  <div class="import">
-imported by:
-    <a href="#win32com.client.gencache">win32com.client.gencache</a>
-
-  </div>
-
-</div>
-
-<div class="node">
   <a name="win32trace"></a>
   <tt>win32trace</tt> <span class="moduletype"><tt>C:\Users\GT COMPUTER\AppData\Local\Programs\Python\Python310\lib\site-packages\win32\win32trace.pyd</tt></span>  <div class="import">
 imported by:
@@ -28296,11 +28341,6 @@ imported by:
   <a name="winerror"></a>
   <a target="code" href="///C:/Users/GT%20COMPUTER/AppData/Local/Programs/Python/Python310/lib/site-packages/win32/lib/winerror.py" type="text/plain"><tt>winerror</tt></a>
 <span class="moduletype">SourceModule</span>  <div class="import">
-imports:
-    <a href="#warnings">warnings</a>
-
-  </div>
-  <div class="import">
 imported by:
     <a href="#win32com.client">win32com.client</a>
  &#8226;   <a href="#win32com.client.build">win32com.client.build</a>
@@ -28610,7 +28650,6 @@ imported by:
  &#8226;   <a href="#pkg_resources">pkg_resources</a>
  &#8226;   <a href="#pkg_resources._vendor.importlib_resources._compat">pkg_resources._vendor.importlib_resources._compat</a>
  &#8226;   <a href="#pkg_resources._vendor.zipp">pkg_resources._vendor.zipp</a>
- &#8226;   <a href="#pyi_rth_inspect.py">pyi_rth_inspect.py</a>
  &#8226;   <a href="#requests.utils">requests.utils</a>
  &#8226;   <a href="#setuptools._distutils.archive_util">setuptools._distutils.archive_util</a>
  &#8226;   <a href="#setuptools._vendor.importlib_resources._compat">setuptools._vendor.importlib_resources._compat</a>

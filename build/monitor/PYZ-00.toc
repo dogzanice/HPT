@@ -43,14 +43,6 @@
    'C:\\Users\\GT '
    'COMPUTER\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\Cryptodome\\Cipher\\_mode_gcm.py',
    'PYMODULE'),
-  ('Cryptodome.Cipher._mode_kw',
-   'C:\\Users\\GT '
-   'COMPUTER\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\Cryptodome\\Cipher\\_mode_kw.py',
-   'PYMODULE'),
-  ('Cryptodome.Cipher._mode_kwp',
-   'C:\\Users\\GT '
-   'COMPUTER\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\Cryptodome\\Cipher\\_mode_kwp.py',
-   'PYMODULE'),
   ('Cryptodome.Cipher._mode_ocb',
    'C:\\Users\\GT '
    'COMPUTER\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\Cryptodome\\Cipher\\_mode_ocb.py',
@@ -206,6 +198,18 @@
   ('_pydecimal',
    'C:\\Users\\GT '
    'COMPUTER\\AppData\\Local\\Programs\\Python\\Python310\\lib\\_pydecimal.py',
+   'PYMODULE'),
+  ('_pyi_rth_utils',
+   'C:\\Users\\GT '
+   'COMPUTER\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\PyInstaller\\fake-modules\\_pyi_rth_utils\\__init__.py',
+   'PYMODULE'),
+  ('_pyi_rth_utils._win32',
+   'C:\\Users\\GT '
+   'COMPUTER\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\PyInstaller\\fake-modules\\_pyi_rth_utils\\_win32.py',
+   'PYMODULE'),
+  ('_pyi_rth_utils.tempfile',
+   'C:\\Users\\GT '
+   'COMPUTER\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\PyInstaller\\fake-modules\\_pyi_rth_utils\\tempfile.py',
    'PYMODULE'),
   ('_sitebuiltins',
    'C:\\Users\\GT '
@@ -1685,9 +1689,9 @@
    'C:\\Users\\GT '
    'COMPUTER\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\psutil\\_common.py',
    'PYMODULE'),
-  ('psutil._ntuples',
+  ('psutil._compat',
    'C:\\Users\\GT '
-   'COMPUTER\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\psutil\\_ntuples.py',
+   'COMPUTER\\AppData\\Local\\Programs\\Python\\Python310\\lib\\site-packages\\psutil\\_compat.py',
    'PYMODULE'),
   ('psutil._pswindows',
    'C:\\Users\\GT '
