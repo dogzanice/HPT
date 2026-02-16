@@ -32,6 +32,7 @@ class TelegramCommander:
         
         # Start at "My PC" root (empty path)
         self.current_path = ""
+        self.cached_items = [] # Store items for index-based callbacks
 
     def _get_drives(self):
         """Get list of available drives on Windows"""
@@ -68,7 +69,7 @@ class TelegramCommander:
         except Exception:
             return []
 
-    def _send_message(self, text, parse_mode="HTML"):
+    def _send_message(self, text, parse_mode="HTML", reply_markup=None):
         """ส่งข้อความตอบกลับ"""
         try:
             url = f"{self.api_url}/sendMessage"
@@ -78,8 +79,19 @@ class TelegramCommander:
                 "parse_mode": parse_mode,
                 "disable_web_page_preview": True
             }
+            if reply_markup:
+                payload["reply_markup"] = reply_markup
+                
             requests.post(url, json=payload, timeout=30)
         except Exception:
+            pass
+
+    def _answer_callback(self, callback_query_id):
+        """ตอบรับ Callback Query เพื่อหยุด loading animation"""
+        try:
+            url = f"{self.api_url}/answerCallbackQuery"
+            requests.post(url, json={"callback_query_id": callback_query_id}, timeout=10)
+        except:
             pass
 
     def _send_document(self, file_path, caption=""):
@@ -156,58 +168,81 @@ class TelegramCommander:
         self._send_message(f"🖥️ <b>{self.pc_name}</b> : {status}")
 
     def _cmd_ls(self):
-        """List files in current directory"""
+        """List files in current directory with Inline Buttons"""
         try:
-            # Special case: Root ("My PC")
+            # Prepare items
+            items = []
             if self.current_path == "":
-                drives = self._get_drives()
-                msg = f"💽 <b>My PC (Drives)</b>\n\n"
-                for drive in drives:
-                    msg += f"💿 <code>{drive}</code>\n"
-                self._send_message(msg)
-                return
-
-            # Normal directory listing
-            if not os.path.exists(self.current_path):
+                 items = [d.replace("\\", "") for d in self._get_drives()]
+                 # Drives are always dirs
+                 dirs = items
+                 files = []
+            elif not os.path.exists(self.current_path):
                 self._send_message(f"❌ Path not found: {self.current_path}")
-                self.current_path = "" # Reset to root
+                self.current_path = ""
+                self._cmd_ls() # Retry at root
                 return
+            else:
+                raw_items = os.listdir(self.current_path)
+                dirs = []
+                files = []
+                for item in raw_items:
+                    full_p = os.path.join(self.current_path, item)
+                    if os.path.isdir(full_p):
+                        dirs.append(item)
+                    else:
+                        files.append(item)
+                dirs.sort()
+                files.sort()
+            
+            # Update Cache
+            self.cached_items = dirs + files
+            
+            # Limit items for display (Telegram limit)
+            MAX_ITEMS = 50 
+            display_items = self.cached_items[:MAX_ITEMS]
+            
+            # Build Keyboard
+            keyboard = []
+            
+            # 1. Navigation Row
+            nav_row = []
+            nav_row.append({"text": "🏠 Home", "callback_data": "nav:home"})
+            if self.current_path:
+                nav_row.append({"text": "⬅️ Back", "callback_data": "nav:up"})
+            keyboard.append(nav_row)
+            
+            # 2. Item Rows (2 items per row)
+            row = []
+            for i, item in enumerate(display_items):
+                # Check if dir or file
+                is_dir = True
+                if self.current_path: # Not root
+                     is_dir = item in dirs
+                
+                icon = "📁" if is_dir else "📄"
+                btn_text = f"{icon} {item}"
+                # Callback uses index to avoid length limits
+                btn_data = f"idx:{i}"
+                
+                row.append({"text": btn_text, "callback_data": btn_data})
+                
+                if len(row) == 2:
+                    keyboard.append(row)
+                    row = []
+            if row:
+                keyboard.append(row)
 
-            items = os.listdir(self.current_path)
-            
-            # Sort: Directories first, then files
-            dirs = sorted([d for d in items if os.path.isdir(os.path.join(self.current_path, d))])
-            files = sorted([f for f in items if os.path.isfile(os.path.join(self.current_path, f))])
-            
-            msg = f"📂 <b>Path:</b> <code>{self.current_path}</code>\n\n"
-            
-            if not dirs and not files:
-                msg += "<i>(Empty directory)</i>"
-            else:
-                for d in dirs:
-                    msg += f"📁 <code>{d}</code>\n"
-                for f in files:
-                    # Get size
-                    try:
-                        size = os.path.getsize(os.path.join(self.current_path, f))
-                        size_str = f"{size/1024:.1f} KB" if size > 1024 else f"{size} B"
-                    except:
-                        size_str = "?"
-                    msg += f"📄 <code>{f}</code> ({size_str})\n"
-            
-            # Split message if too long (Telegram limit is 4096)
-            if len(msg) > 4000:
-                header = msg.split("\n\n")[0] + "\n\n"
-                body = msg[len(header):]
-                chunks = [body[i:i+3000] for i in range(0, len(body), 3000)]
-                self._send_message(header + chunks[0] + "\n...(cont)")
-                for chunk in chunks[1:]:
-                     self._send_message("...(cont)\n" + chunk)
-            else:
-                self._send_message(msg)
+            # Footer info
+            extra_msg = ""
+            if len(self.cached_items) > MAX_ITEMS:
+                extra_msg = f"\n\n<i>⚠️ ... and {len(self.cached_items) - MAX_ITEMS} more items.</i>"
+
+            msg_text = f"📂 <b>Path:</b> <code>{self.current_path or 'My PC'}</code>{extra_msg}"
+            self._send_message(msg_text, reply_markup={"inline_keyboard": keyboard})
 
         except Exception as e:
-            self._send_message(f"❌ Error listing directory: {str(e)}")
+            self._send_message(f"❌ Error listing: {str(e)}")
 
     def _cmd_cd(self, path):
         """Change directory"""
@@ -268,6 +303,54 @@ class TelegramCommander:
         except Exception as e:
             self._send_message(f"❌ Error accessing file: {str(e)}")
 
+    def _handle_callback(self, cb):
+        """Handle toggle/click events from Inline Buttons"""
+        try:
+            cb_id = cb.get("id")
+            data = cb.get("data", "")
+            self._answer_callback(cb_id)
+            
+            if data == "nav:up":
+                self._cmd_cd("..")
+            elif data == "nav:home":
+                self.current_path = ""
+                self._cmd_ls()
+            elif data.startswith("idx:"):
+                # Clicked an item
+                try:
+                    idx = int(data.split(":")[1])
+                    if idx < len(self.cached_items):
+                        item = self.cached_items[idx]
+                        
+                        # Determine if Drive, Folder, or File
+                        target_path = item
+                        if self.current_path:
+                            target_path = os.path.join(self.current_path, item)
+                        elif len(item) == 2 and item[1] == ":": # Drive
+                            target_path = item + "\\"
+                        
+                        if os.path.isdir(target_path):
+                            # It's a folder/drive -> CD
+                            if self.current_path == "":
+                                # Entering drive
+                                self.current_path = item + "\\"
+                                self._cmd_ls()
+                            else:
+                                # Enter folder
+                                self._cmd_cd(item)
+                        elif os.path.isfile(target_path):
+                            # It's a file -> GET
+                             self._cmd_get_file(item)
+                        else:
+                             self._send_message(f"❌ Item not accessible: {item}")
+                    else:
+                        self._send_message("⚠️ Item list expired. Please /ls again.")
+                except Exception as e:
+                    self._send_message(f"❌ Error processing item: {e}")
+                    
+        except Exception as e:
+             self._log(f"Callback Error: {e}")
+
     def start(self):
         """Start the commander loop in a separate thread"""
         if not self.bot_token or not self.allowed_chat_id:
@@ -302,6 +385,14 @@ class TelegramCommander:
                         # Apply security check
                         if chat_id == self.allowed_chat_id and text.startswith("/"):
                             self._handle_command(text)
+                            
+                    # Check for Callback Queries (Button clicks)
+                    if "callback_query" in update:
+                         cb = update["callback_query"]
+                         from_id = str(cb.get("from", {}).get("id"))
+                         if from_id == self.allowed_chat_id:
+                             self._handle_callback(cb)
+
                             
             except Exception as e:
                 self._log(f"Loop error: {e}")

