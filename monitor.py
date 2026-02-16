@@ -21,13 +21,46 @@ else:
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # ตั้งค่า logging
-LOG_FILE = os.path.join(BASE_DIR, "monitor_debug.log")
-logging.basicConfig(
-    filename=LOG_FILE,
-    level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(message)s",
-    datefmt="%Y-%m-%d %H:%M:%S",
-)
+# LOG_FILE = os.path.join(BASE_DIR, "monitor_debug.log") # Original line, now handled within the try-except
+# Setup logging
+LOG_FILE = os.path.join(BASE_DIR, "monitor_debug.log") # Define LOG_FILE here for use in handlers
+try:
+    # Load a minimal config to get log_level if available, otherwise default to INFO
+    # This is a temporary config load just for logging setup, the full config is loaded later.
+    temp_config_path = os.path.join(BASE_DIR, "config.json")
+    temp_config = {}
+    try:
+        with open(temp_config_path, "r", encoding="utf-8") as f:
+            temp_config = json.load(f)
+    except FileNotFoundError:
+        pass # No config file, use default log level
+
+    logging.basicConfig(
+        level=temp_config.get("log_level", "INFO"),
+        format="%(asctime)s [%(levelname)s] %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S", # Moved datefmt here
+        handlers=[
+            logging.FileHandler(LOG_FILE, encoding='utf-8'),
+            logging.StreamHandler(sys.stdout)
+        ]
+    )
+except Exception: # Catch any exception during file handler setup (e.g., PermissionError)
+    # Fallback: If permission denied, try temp dir or just suppress
+    try:
+        fallback_log = os.path.join(os.getenv('TEMP', '/tmp'), 'monitor_fallback.log') # Use /tmp for non-Windows
+        logging.basicConfig(
+            filename=fallback_log,
+            level=logging.INFO,
+            encoding='utf-8',
+            format="%(asctime)s [%(levelname)s] %(message)s",
+            datefmt="%Y-%m-%d %H:%M:%S",
+        )
+        logging.warning(f"Could not write to {LOG_FILE}. Logging to {fallback_log} instead.")
+    except Exception:
+        # Absolute silence if even that fails
+        logging.getLogger().addHandler(logging.NullHandler())
+        logging.getLogger().setLevel(logging.CRITICAL) # Suppress all output
+
 logger = logging.getLogger("ParentalMonitor")
 
 
@@ -42,6 +75,9 @@ def load_config():
     
     if config.get("pc_name", "AUTO") == "AUTO":
         config["pc_name"] = socket.gethostname()
+
+    # Pass BASE_DIR so reporter knows where to write logs
+    config["_base_dir"] = BASE_DIR
 
     return config
 

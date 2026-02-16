@@ -224,9 +224,10 @@ class Reporter:
         self.pc_name = config.get("pc_name", "Unknown")
 
         # Local logger (always on)
+        base_dir = config.get("_base_dir", os.path.dirname(os.path.abspath(__file__)))
         log_dir = config.get("log_dir", "logs")
         if not os.path.isabs(log_dir):
-            log_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), log_dir)
+            log_dir = os.path.join(base_dir, log_dir)
         self.local_logger = LocalLogger(log_dir)
 
         # Telegram
