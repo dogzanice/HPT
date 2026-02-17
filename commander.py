@@ -242,20 +242,22 @@ class TelegramCommander:
         status = "🟢 Active" if self.is_targeted else "⚪ Idle"
         self._send_message(f"🖥️ <b>{self.pc_name}</b> : {status}")
 
-    def _cmd_ls(self, message_id=None):
-        """List files in current directory with Inline Buttons"""
+    def _cmd_ls(self, message_id=None, page=0):
+        """List files in current directory with Inline Buttons (with Pagination)"""
         try:
-            # Prepare items
+            # Prepare items (Only strictly read directory if NOT just paging)
+            # But here, we always re-read for simplicity or check if we should just use cache.
+            # To keep it simple: always read dir, caching is mainly for index mapping.
+            
             items = []
             if self.current_path == "":
                  items = [d.replace("\\", "") for d in self._get_drives()]
-                 # Drives are always dirs
                  dirs = items
                  files = []
             elif not os.path.exists(self.current_path):
                 self._send_message(f"❌ Path not found: {self.current_path}")
                 self.current_path = ""
-                self._cmd_ls(message_id) # Retry at root
+                self._cmd_ls(message_id, 0) # Retry at root
                 return
             else:
                 raw_items = os.listdir(self.current_path)
@@ -273,9 +275,17 @@ class TelegramCommander:
             # Update Cache
             self.cached_items = dirs + files
             
-            # Limit items for display (Telegram limit)
-            MAX_ITEMS = 50 
-            display_items = self.cached_items[:MAX_ITEMS]
+            # Pagination Logic
+            ITEMS_PER_PAGE = 20
+            total_items = len(self.cached_items)
+            total_pages = (total_items + ITEMS_PER_PAGE - 1) // ITEMS_PER_PAGE
+            
+            if page < 0: page = 0
+            if page >= total_pages: page = max(0, total_pages - 1)
+            
+            start_idx = page * ITEMS_PER_PAGE
+            end_idx = start_idx + ITEMS_PER_PAGE
+            display_items = self.cached_items[start_idx:end_idx]
             
             # Build Keyboard
             keyboard = []
@@ -290,6 +300,9 @@ class TelegramCommander:
             # 2. Item Rows (2 items per row)
             row = []
             for i, item in enumerate(display_items):
+                # Calculate real index for callback
+                real_idx = start_idx + i
+                
                 # Check if dir or file
                 is_dir = True
                 if self.current_path: # Not root
@@ -297,8 +310,7 @@ class TelegramCommander:
                 
                 icon = "📁" if is_dir else "📄"
                 btn_text = f"{icon} {item}"
-                # Callback uses index to avoid length limits
-                btn_data = f"idx:{i}"
+                btn_data = f"idx:{real_idx}"
                 
                 row.append({"text": btn_text, "callback_data": btn_data})
                 
@@ -308,10 +320,23 @@ class TelegramCommander:
             if row:
                 keyboard.append(row)
 
+            # 3. Pagination Controls
+            if total_pages > 1:
+                page_row = []
+                if page > 0:
+                     page_row.append({"text": "⬅️ Prev", "callback_data": f"nav:page:{page-1}"})
+                
+                page_row.append({"text": f"{page+1}/{total_pages}", "callback_data": "noop"})
+                
+                if page < total_pages - 1:
+                     page_row.append({"text": "Next ➡️", "callback_data": f"nav:page:{page+1}"})
+                
+                keyboard.append(page_row)
+
             # Footer info
             extra_msg = ""
-            if len(self.cached_items) > MAX_ITEMS:
-                extra_msg = f"\n\n<i>⚠️ ... and {len(self.cached_items) - MAX_ITEMS} more items.</i>"
+            if total_items > ITEMS_PER_PAGE:
+                extra_msg = f"\n\n<i>Items {start_idx+1}-{min(end_idx, total_items)} of {total_items}</i>"
 
             msg_text = f"📂 <b>Path:</b> <code>{self.current_path or 'My PC'}</code>{extra_msg}"
             
@@ -605,7 +630,12 @@ class TelegramCommander:
                 self._cmd_cd("..", message_id)
             elif data == "nav:home":
                 self.current_path = ""
-                self._cmd_ls(message_id)
+                self._cmd_ls(message_id, 0)
+            elif data.startswith("nav:page:"):
+                 try:
+                     page = int(data.split(":")[2])
+                     self._cmd_ls(message_id, page)
+                 except: pass
             elif data.startswith("idx:"):
                 # Clicked an item
                 try:
@@ -625,7 +655,7 @@ class TelegramCommander:
                             if self.current_path == "":
                                 # Entering drive
                                 self.current_path = item + "\\"
-                                self._cmd_ls(message_id)
+                                self._cmd_ls(message_id, 0)
                             else:
                                 # Enter folder
                                 self._cmd_cd(item, message_id)
@@ -638,6 +668,10 @@ class TelegramCommander:
                         self._send_message("⚠️ Item list expired. Please /ls again.")
                 except Exception as e:
                     self._send_message(f"❌ Error processing item: {e}")
+
+            elif data == "noop":
+                pass # Do nothing
+
 
             elif data.startswith("fidx:"):
                 # Download specific file from absolute path in cache
