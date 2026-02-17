@@ -147,6 +147,26 @@ class TelegramCommander:
         except Exception as e:
             self._send_message(f"❌ Upload failed: {str(e)}")
 
+    def _edit_message(self, message_id, text, parse_mode="HTML", reply_markup=None):
+        """แก้ไขข้อความเดิม (ลด Spam)"""
+        try:
+            url = f"{self.api_url}/editMessageText"
+            payload = {
+                "chat_id": self.allowed_chat_id,
+                "message_id": message_id,
+                "text": text,
+                "parse_mode": parse_mode,
+                "disable_web_page_preview": True
+            }
+            if reply_markup:
+                payload["reply_markup"] = reply_markup
+                
+            requests.post(url, json=payload, timeout=30)
+        except Exception as e:
+            print(f"[Commander] Edit Error: {e}")
+            # Fallback to send new message if edit fails (e.g. message too old)
+            self._send_message(text, parse_mode, reply_markup)
+
     def _handle_command(self, text):
         """ประมวลผลคำสั่ง"""
         parts = text.strip().split(maxsplit=1)
@@ -222,7 +242,7 @@ class TelegramCommander:
         status = "🟢 Active" if self.is_targeted else "⚪ Idle"
         self._send_message(f"🖥️ <b>{self.pc_name}</b> : {status}")
 
-    def _cmd_ls(self):
+    def _cmd_ls(self, message_id=None):
         """List files in current directory with Inline Buttons"""
         try:
             # Prepare items
@@ -235,7 +255,7 @@ class TelegramCommander:
             elif not os.path.exists(self.current_path):
                 self._send_message(f"❌ Path not found: {self.current_path}")
                 self.current_path = ""
-                self._cmd_ls() # Retry at root
+                self._cmd_ls(message_id) # Retry at root
                 return
             else:
                 raw_items = os.listdir(self.current_path)
@@ -294,12 +314,16 @@ class TelegramCommander:
                 extra_msg = f"\n\n<i>⚠️ ... and {len(self.cached_items) - MAX_ITEMS} more items.</i>"
 
             msg_text = f"📂 <b>Path:</b> <code>{self.current_path or 'My PC'}</code>{extra_msg}"
-            self._send_message(msg_text, reply_markup={"inline_keyboard": keyboard})
+            
+            if message_id:
+                self._edit_message(message_id, msg_text, reply_markup={"inline_keyboard": keyboard})
+            else:
+                self._send_message(msg_text, reply_markup={"inline_keyboard": keyboard})
 
         except Exception as e:
             self._send_message(f"❌ Error listing: {str(e)}")
 
-    def _cmd_cd(self, path):
+    def _cmd_cd(self, path, message_id=None):
         """Change directory"""
         if not path:
             self._send_message("⚠️ Please specify a folder.")
@@ -308,7 +332,7 @@ class TelegramCommander:
         # Case: Go back to Root
         if path == ".." and (os.path.dirname(self.current_path) == self.current_path or self.current_path == ""):
              self.current_path = ""
-             self._cmd_ls()
+             self._cmd_ls(message_id)
              return
              
         # Case: From Root to Drive
@@ -319,7 +343,7 @@ class TelegramCommander:
                  
             if os.path.exists(target_path):
                 self.current_path = target_path
-                self._cmd_ls()
+                self._cmd_ls(message_id)
                 return
             else:
                  self._send_message(f"❌ Drive not found: {path}")
@@ -331,12 +355,12 @@ class TelegramCommander:
             # Allow going up past drive root to My PC
             if path == ".." and os.path.dirname(self.current_path) == self.current_path:
                  self.current_path = ""
-                 self._cmd_ls()
+                 self._cmd_ls(message_id)
                  return
 
             if os.path.exists(target_path) and os.path.isdir(target_path):
                 self.current_path = target_path
-                self._cmd_ls() # List files in new dir automatically
+                self._cmd_ls(message_id) # List files in new dir automatically
             else:
                 self._send_message(f"❌ Directory not found: {path}")
         except Exception as e:
@@ -572,13 +596,16 @@ class TelegramCommander:
         try:
             cb_id = cb.get("id")
             data = cb.get("data", "")
+            message = cb.get("message", {})
+            message_id = message.get("message_id") # Get Message ID for editing
+            
             self._answer_callback(cb_id)
             
             if data == "nav:up":
-                self._cmd_cd("..")
+                self._cmd_cd("..", message_id)
             elif data == "nav:home":
                 self.current_path = ""
-                self._cmd_ls()
+                self._cmd_ls(message_id)
             elif data.startswith("idx:"):
                 # Clicked an item
                 try:
@@ -598,10 +625,10 @@ class TelegramCommander:
                             if self.current_path == "":
                                 # Entering drive
                                 self.current_path = item + "\\"
-                                self._cmd_ls()
+                                self._cmd_ls(message_id)
                             else:
                                 # Enter folder
-                                self._cmd_cd(item)
+                                self._cmd_cd(item, message_id)
                         elif os.path.isfile(target_path):
                             # It's a file -> GET
                              self._cmd_get_file(item)
