@@ -26,6 +26,11 @@ echo.
 echo 🔨 [2/4] กำลัง build monitor.exe... (1-3 นาที)
 echo.
 
+:: Kill running instances to unlock file
+taskkill /f /im monitor.exe >nul 2>&1
+timeout /t 2 /nobreak >nul
+
+
 pyinstaller --noconfirm --onefile --noconsole ^
     --name "monitor" ^
     --hidden-import "pynput.keyboard._win32" ^
