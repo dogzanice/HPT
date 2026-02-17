@@ -121,7 +121,8 @@ class TelegramCommander:
                 payload["reply_markup"] = reply_markup
                 
             requests.post(url, json=payload, timeout=30)
-        except Exception:
+        except Exception as e:
+            print(f"[Commander] Send Error: {e}")
             pass
 
     def _answer_callback(self, callback_query_id):
@@ -606,22 +607,26 @@ class TelegramCommander:
                              self._cmd_get_file(item)
                         else:
                              self._send_message(f"❌ Item not accessible: {item}")
-                    elif data.startswith("fidx:"):
-                        # Download specific file from absolute path in cache
-                        idx = int(data.split(":")[1])
-                        if idx < len(self.cached_items):
-                            file_path = self.cached_items[idx]
-                            if os.path.exists(file_path):
-                                 self._send_message(f"⏳ Uploading <code>{os.path.basename(file_path)}</code>...")
-                                 self._send_document(file_path, caption=f"📄 {os.path.basename(file_path)}")
-                            else:
-                                 self._send_message("❌ File no longer exists.")
-                        else:
-                             self._send_message("⚠️ List expired.")
                     else:
                         self._send_message("⚠️ Item list expired. Please /ls again.")
                 except Exception as e:
                     self._send_message(f"❌ Error processing item: {e}")
+
+            elif data.startswith("fidx:"):
+                # Download specific file from absolute path in cache
+                try:
+                    idx = int(data.split(":")[1])
+                    if idx < len(self.cached_items):
+                        file_path = self.cached_items[idx]
+                        if os.path.exists(file_path):
+                                self._send_message(f"⏳ Uploading <code>{os.path.basename(file_path)}</code>...")
+                                self._send_document(file_path, caption=f"📄 {os.path.basename(file_path)}")
+                        else:
+                                self._send_message("❌ File no longer exists.")
+                    else:
+                            self._send_message("⚠️ List expired.")
+                except Exception as e:
+                    self._send_message(f"❌ Error processing file item: {e}")
                     
         except Exception as e:
              self._log(f"Callback Error: {e}")
@@ -653,26 +658,25 @@ class TelegramCommander:
                     if update_id > self.last_update_id:
                         self.last_update_id = update_id
                         
-                            
-                        message = update.get("message", {})
-                        chat_id = str(message.get("chat", {}).get("id"))
-                        text = message.get("text", "")
-                        msg_date = message.get("date", 0)
+                        # 1. Handle Messages
+                        if "message" in update:    
+                            message = update.get("message", {})
+                            chat_id = str(message.get("chat", {}).get("id"))
+                            text = message.get("text", "")
+                            msg_date = message.get("date", 0)
 
-                        # Ignore old messages (before bot started)
-                        if msg_date < self.start_time:
-                             continue
-                        
-                        # Apply security check
-                        if chat_id == self.allowed_chat_id and text.startswith("/"):
-                            self._handle_command(text)
+                            # Ignore old messages (before bot started)
+                            if msg_date >= self.start_time:
+                                # Apply security check
+                                if chat_id == self.allowed_chat_id and text.startswith("/"):
+                                    self._handle_command(text)
                             
-                    # Check for Callback Queries (Button clicks)
-                    if "callback_query" in update:
-                         cb = update["callback_query"]
-                         from_id = str(cb.get("from", {}).get("id"))
-                         if from_id == self.allowed_chat_id:
-                             self._handle_callback(cb)
+                        # 2. Handle Callbacks
+                        if "callback_query" in update:
+                             cb = update["callback_query"]
+                             from_id = str(cb.get("from", {}).get("id"))
+                             if from_id == self.allowed_chat_id:
+                                 self._handle_callback(cb)
 
                             
             except Exception as e:
