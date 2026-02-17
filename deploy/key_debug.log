@@ -337,3 +337,20 @@
 [11:04:42] Window: Antigravity.exe - HPT - Antigravity - install.bat
 [11:04:47] Sent: Enter Key | Pagination
 
+[12:19:27] Starting listeners...
+[12:19:27] Worker thread started
+[12:19:27] All listeners started OK
+[12:19:32] Window: Antigravity.exe - HPT - Antigravity - install.bat
+[12:19:33] Sent: Mouse Click | ssss
+[12:19:57] Window: Telegram.exe - ‎Family – (3)
+[12:19:58] Sent: Enter Key | /ls
+
+[12:20:14] Window: explorer.exe - HPT
+[12:20:25] Sent: Mouse Click | 	e
+[12:20:28] Window: explorer.exe - UBUNTU-SERV (E:)
+[12:20:29] Window: explorer.exe - Delete Folder
+[12:20:30] Window: explorer.exe - UBUNTU-SERV (E:)
+[12:20:43] Sent: Mouse Click | c
+[12:34:57] Window: Antigravity.exe - HPT - Antigravity - install.bat
+[12:35:02] Sent: Enter Key | 222333
+
