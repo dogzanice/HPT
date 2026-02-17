@@ -242,17 +242,6 @@ class TelegramCommander:
         status = "🟢 Active" if self.is_targeted else "⚪ Idle"
         self._send_message(f"🖥️ <b>{self.pc_name}</b> : {status}")
 
-    def _format_size(self, size_bytes):
-        """Format bytes to human readable string"""
-        if size_bytes < 1024:
-            return f"{size_bytes} B"
-        elif size_bytes < 1024**2:
-            return f"{size_bytes/1024:.1f} KB"
-        elif size_bytes < 1024**3:
-            return f"{size_bytes/1024**2:.1f} MB"
-        else:
-            return f"{size_bytes/1024**3:.1f} GB"
-
     def _cmd_ls(self, message_id=None, page=0):
         """List files in current directory with Inline Buttons (with Pagination)"""
         try:
@@ -273,28 +262,18 @@ class TelegramCommander:
             else:
                 raw_items = os.listdir(self.current_path)
                 dirs = []
-                files = [] # Store tuple (name, size)
-                
+                files = []
                 for item in raw_items:
                     full_p = os.path.join(self.current_path, item)
                     if os.path.isdir(full_p):
                         dirs.append(item)
                     else:
-                        try:
-                            sz = os.path.getsize(full_p)
-                        except:
-                            sz = 0
-                        files.append((item, sz))
-                
-                dirs.sort() # Sort dirs by name
-                files.sort(key=lambda x: x[1], reverse=True) # Sort files by size DESC
+                        files.append(item)
+                dirs.sort()
+                files.sort()
             
-            # Update Cache (Store only names for index mapping)
-            file_names = [f[0] for f in files]
-            self.cached_items = dirs + file_names
-            
-            # Store file sizes separately for label generation (Map: name -> size_str)
-            file_sizes = {f[0]: self._format_size(f[1]) for f in files}
+            # Update Cache
+            self.cached_items = dirs + files
             
             # Pagination Logic
             ITEMS_PER_PAGE = 20
@@ -329,14 +308,8 @@ class TelegramCommander:
                 if self.current_path: # Not root
                      is_dir = item in dirs
                 
-                if is_dir:
-                    icon = "📁"
-                    btn_text = f"{icon} {item}"
-                else:
-                    icon = "📄"
-                    sz_str = file_sizes.get(item, "")
-                    btn_text = f"{icon} {item} ({sz_str})"
-
+                icon = "📁" if is_dir else "📄"
+                btn_text = f"{icon} {item}"
                 btn_data = f"idx:{real_idx}"
                 
                 row.append({"text": btn_text, "callback_data": btn_data})
