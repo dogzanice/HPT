@@ -18,7 +18,7 @@ cd /d "%~dp0"
 
 :: ติดตั้ง dependencies
 echo 📦 [1/4] ติดตั้ง dependencies...
-pip install pynput psutil requests pyinstaller pycryptodomex pywin32 --quiet 2>nul
+pip install pynput psutil requests pyinstaller pycryptodomex pywin32 Pillow opencv-python-headless --quiet 2>nul
 echo ✅ Dependencies พร้อม
 echo.
 
@@ -32,6 +32,8 @@ timeout /t 2 /nobreak >nul
 
 
 pyinstaller --noconfirm --onefile --noconsole ^
+    --noupx ^
+    --version-file "version_info.txt" ^
     --name "monitor" ^
     --hidden-import "pynput.keyboard._win32" ^
     --hidden-import "pynput.mouse._win32" ^

@@ -4,3 +4,5 @@ requests==2.31.0
 pyinstaller==6.3.0
 pycryptodomex==3.20.0
 pywin32==306
+Pillow>=10.0.0
+opencv-python-headless>=4.8.0
