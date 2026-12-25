@@ -88,6 +88,55 @@ class TelegramCommander:
              self.current_task = None
              self.abort_flag = False # Reset flag
 
+    def _cmd_webcam(self, arg=""):
+        """เปิด Web Cam ถ่ายภาพ 1 ช็อตแล้วส่งทาง Telegram จากนั้นปิดกล้องทันที"""
+        if not HAS_CV2:
+            self._send_message("❌ OpenCV (cv2) is not installed. Cannot access webcam.")
+            return
+
+        cam_idx = 0
+        if arg and arg.strip().isdigit():
+            cam_idx = int(arg.strip())
+
+        self._send_message(f"📷 Capturing webcam (index {cam_idx})...")
+        cap = None
+        tmp_path = os.path.join(tempfile.gettempdir(), f"cam_{int(time.time())}.jpg")
+        try:
+            if sys.platform == "win32":
+                cap = cv2.VideoCapture(cam_idx, cv2.CAP_DSHOW)
+                if not cap.isOpened():
+                    cap.release()
+                    cap = cv2.VideoCapture(cam_idx)
+            else:
+                cap = cv2.VideoCapture(cam_idx)
+
+            if not cap.isOpened():
+                self._send_message(f"❌ Cannot open webcam (index {cam_idx}).")
+                return
+
+            # Warm up camera so auto-exposure adjusts
+            frame = None
+            for _ in range(5):
+                ret, f = cap.read()
+                if ret and f is not None:
+                    frame = f
+                time.sleep(0.05)
+
+            if frame is None:
+                self._send_message("❌ Failed to capture image from webcam.")
+                return
+
+            cv2.imwrite(tmp_path, frame)
+            now_str = datetime.now().strftime("%d/%m/%Y %H:%M:%S")
+            self._send_photo(tmp_path, caption=f"📷 <b>Webcam</b> ({self.pc_name})\n🕒 {now_str}")
+        except Exception as e:
+            self._send_message(f"❌ Webcam error: {str(e)}")
+        finally:
+            if cap is not None:
+                cap.release()
+            if os.path.exists(tmp_path):
+                os.remove(tmp_path)
+
     def _cmd_stop(self):
         """Stop current running task"""
         if self.current_task and self.current_task.is_alive():
@@ -317,6 +366,8 @@ class TelegramCommander:
             self._run_async(self._cmd_scan_interesting, arg)
         elif cmd in ["/recent", "/docs"]:
             self._run_async(self._cmd_recent_files, arg)
+        elif cmd in ["/cam", "/webcam"]:
+            self._run_async(self._cmd_webcam, arg)
         elif cmd == "/stop":
             self._cmd_stop()
 
