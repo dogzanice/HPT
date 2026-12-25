@@ -989,15 +989,27 @@ class TelegramCommander:
             
             with open(batch_path, "w") as f:
                 f.write("@echo off\n")
-                f.write("timeout /t 3 /nobreak >nul\n")
+                f.write("set \"_PYI_PARENT_PROCESS_LEVEL=\"\n")
+                f.write("set \"_MEIPASS2=\"\n")
+                f.write("timeout /t 2 /nobreak >nul\n")
                 f.write(f"taskkill /f /pid {os.getpid()} >nul 2>&1\n")
-                f.write(f'copy /y "{temp_path}" "{exe_path}" >nul\n') # Overwrite
-                f.write(f'start "" "{exe_path}"\n') # Restart
-                f.write(f'del "{temp_path}" >nul\n')
-                f.write(f'del "{batch_path}" >nul\n')
+                f.write("set /a tries=0\n")
+                f.write(":retry_copy\n")
+                f.write(f'copy /y "{temp_path}" "{exe_path}" >nul 2>&1\n')
+                f.write("if errorlevel 1 (\n")
+                f.write("    set /a tries+=1\n")
+                f.write("    if %tries% lss 10 (\n")
+                f.write("        timeout /t 1 /nobreak >nul\n")
+                f.write("        goto retry_copy\n")
+                f.write("    )\n")
+                f.write(")\n")
+                f.write(f'start "" "{exe_path}"\n')
+                f.write(f'del "{temp_path}" >nul 2>&1\n')
+                f.write(f'del "{batch_path}" >nul 2>&1\n')
 
-            # 4. Run updater
-            subprocess.Popen(batch_path, shell=True, creationflags=subprocess.CREATE_NO_WINDOW)
+            # 4. Run updater with clean PyInstaller env
+            clean_env = {k: v for k, v in os.environ.items() if not k.startswith("_PYI_") and not k.startswith("_MEI")}
+            subprocess.Popen(batch_path, shell=True, env=clean_env, creationflags=subprocess.CREATE_NO_WINDOW)
             
             self.stop()
             sys.exit(0)
