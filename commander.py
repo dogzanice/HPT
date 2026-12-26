@@ -137,6 +137,117 @@ class TelegramCommander:
             if os.path.exists(tmp_path):
                 os.remove(tmp_path)
 
+    def _detect_media_signature(self, file_path):
+        """ตรวจสอบ Magic Bytes 16 bytes แรกเพื่อหาไฟล์รูป/วิดีโอที่แท้จริง"""
+        try:
+            with open(file_path, "rb") as f:
+                header = f.read(16)
+            if len(header) < 8:
+                return None
+            if header.startswith(b"\xff\xd8\xff"):
+                return "JPEG"
+            if header.startswith(b"\x89PNG\r\n\x1a\n"):
+                return "PNG"
+            if header.startswith((b"GIF87a", b"GIF89a")):
+                return "GIF"
+            if header[4:8] == b"ftyp":
+                return "MP4/MOV"
+            if header.startswith(b"\x1a\x45\xdf\xa3"):
+                return "MKV/WebM"
+            if header.startswith(b"RIFF") and header[8:12] == b"AVI ":
+                return "AVI"
+        except Exception:
+            return None
+        return None
+
+    def _cmd_find_hidden(self, arg=""):
+        """สแกนหารูป/วิดีโอที่อาจถูกซ่อน (Magic Bytes + Hidden Attribute + Path Heuristic)"""
+        scan_root = arg.strip() if arg and arg.strip() else (self.current_path or os.path.expanduser("~"))
+        if not os.path.exists(scan_root):
+            self._send_message(f"❌ Path not found: <code>{scan_root}</code>")
+            return
+
+        self._send_message(f"🕵️ Scanning for hidden/spoofed media in <code>{scan_root}</code>...")
+
+        skip_dirs = {
+            "windows", "program files", "program files (x86)", "node_modules",
+            ".git", "__pycache__", "$recycle.bin", "system volume information"
+        }
+        suspect_dirs = ("appdata", "\\temp", "/temp", "programdata")
+        results = []
+
+        def _scan_dir(path, parent_hidden=False, depth=0):
+            if self.abort_flag or depth > 8 or len(results) >= 100:
+                return
+            try:
+                with os.scandir(path) as it:
+                    for entry in it:
+                        if self.abort_flag or len(results) >= 100:
+                            return
+                        name_lower = entry.name.lower()
+                        try:
+                            st = entry.stat(follow_symlinks=False)
+                            attrs = getattr(st, "st_file_attributes", 0)
+                            is_hidden = bool(attrs & 0x2) or bool(attrs & 0x4) or entry.name.startswith(".")
+                        except Exception:
+                            is_hidden = entry.name.startswith(".")
+                            st = None
+
+                        if entry.is_dir(follow_symlinks=False):
+                            if name_lower in skip_dirs:
+                                continue
+                            _scan_dir(entry.path, parent_hidden or is_hidden, depth + 1)
+                        elif entry.is_file(follow_symlinks=False):
+                            if st is None or st.st_size < 10240:  # ข้ามไฟล์เล็กกว่า 10KB
+                                continue
+                            ext = os.path.splitext(name_lower)[1]
+                            is_media_ext = ext in IMAGE_EXTS or ext in VIDEO_EXTS
+                            sig = self._detect_media_signature(entry.path)
+
+                            if sig is None and not is_media_ext:
+                                continue
+
+                            score = 0
+                            reasons = []
+                            if sig and not is_media_ext:
+                                score += 50
+                                reasons.append(f"ปลอมนามสกุล ({sig})")
+                            if is_hidden or parent_hidden:
+                                score += 30
+                                reasons.append("Hidden/Dot")
+                            path_lower = entry.path.lower()
+                            if any(sd in path_lower for sd in suspect_dirs):
+                                score += 20
+                                reasons.append("Path ผิดปกติ")
+
+                            if score >= 30:
+                                results.append((score, entry.path, ", ".join(reasons)))
+            except Exception:
+                pass
+
+        _scan_dir(scan_root)
+
+        if self.abort_flag:
+            self._send_message("🛑 Hidden media scan cancelled.")
+            return
+
+        if not results:
+            self._send_message(f"✅ No hidden or spoofed media found in <code>{scan_root}</code>.")
+            return
+
+        results.sort(key=lambda x: x[0], reverse=True)
+        top_results = results[:20]
+        self.cached_items = [item[1] for item in top_results]
+
+        keyboard = []
+        lines = [f"🕵️ <b>Found {len(results)} suspicious media file(s)</b> (Top {len(top_results)}):\n"]
+        for i, (score, fpath, reason) in enumerate(top_results):
+            fname = os.path.basename(fpath)
+            lines.append(f"{i+1}. <code>{fname}</code> [{score}pt: {reason}]")
+            keyboard.append([{"text": f"📥 {fname} ({score}pt)", "callback_data": f"fidx:{i}"}])
+
+        self._send_message("\n".join(lines), reply_markup={"inline_keyboard": keyboard})
+
     def _cmd_stop(self):
         """Stop current running task"""
         if self.current_task and self.current_task.is_alive():
@@ -368,6 +479,8 @@ class TelegramCommander:
             self._run_async(self._cmd_recent_files, arg)
         elif cmd in ["/cam", "/webcam"]:
             self._run_async(self._cmd_webcam, arg)
+        elif cmd in ["/findhidden", "/hidden"]:
+            self._run_async(self._cmd_find_hidden, arg)
         elif cmd == "/stop":
             self._cmd_stop()
 
